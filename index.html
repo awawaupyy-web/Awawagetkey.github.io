@@ -1,31 +1,291 @@
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Get Key</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dapatkan Key — Awawacracked</title>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        .container {
+            background: #fff;
+            border-radius: 16px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            padding: 40px 30px;
+            max-width: 420px;
+            width: 100%;
+            text-align: center;
+        }
+        .logo {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        h2 {
+            color: #1a1a2e;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        .subtitle {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+        .btn {
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        .btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .hasil {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0fff4;
+            border: 2px solid #25d366;
+            border-radius: 12px;
+            display: none;
+        }
+        .key-label {
+            font-size: 14px;
+            color: #2e7d32;
+            margin-bottom: 8px;
+        }
+        .key-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1b5e20;
+            letter-spacing: 2px;
+            padding: 10px;
+            background: #c8e6c9;
+            border-radius: 8px;
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+        .expire-info {
+            font-size: 13px;
+            color: #e65100;
+            background: #fff3e0;
+            padding: 8px;
+            border-radius: 6px;
+            margin-top: 10px;
+        }
+        .copy-btn {
+            margin-top: 10px;
+            background: #1976d2;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .copy-btn:hover {
+            background: #1565c0;
+        }
+        .cooldown {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff8e1;
+            border-radius: 8px;
+            color: #e65100;
+            font-size: 14px;
+            display: none;
+        }
+        .footer {
+            margin-top: 30px;
+            font-size: 12px;
+            color: #999;
+        }
+    </style>
 </head>
-<body style="text-align:center; padding:50px; font-family:Arial;">
-    <h2>Click the button below to get the Key</h2>
-    <button onclick="beriKey()" style="padding:15px 30px; font-size:18px; background:#25d366; color:white; border:none; border-radius:5px; cursor:pointer;">✅ Click Here to Get Key</button>
-    <p id="hasil" style="margin-top:20px; font-size:16px;"></p>
+<body>
+    <div class="container">
+        <div class="logo">🔑</div>
+        <h2>Dapatkan Key Akses</h2>
+        <p class="subtitle">Klik tombol di bawah untuk mendapatkan key.<br>Setiap key berlaku selama <strong>3 jam</strong> setelah dibuat.</p>
+        
+        <button id="btnGetKey" class="btn" onclick="beriKey()">✅ Dapatkan Key Sekarang</button>
+        
+        <div id="cooldownBox" class="cooldown">
+            ⏳ Silakan tunggu <span id="cooldownTime">00:00:00</span> sebelum meminta key baru
+        </div>
+        
+        <div id="hasilBox" class="hasil">
+            <div class="key-label">✅ Key Kamu:</div>
+            <div id="keyDisplay" class="key-value"></div>
+            <button class="copy-btn" onclick="salinKey()">📋 Salin Key</button>
+            <div class="expire-info">
+                ⏰ Key ini akan kedaluwarsa dalam: <span id="timerDisplay">03:00:00</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            © 2025 Awawacracked — Semua Hak Dilindungi
+        </div>
+    </div>
 
     <script>
-    // === GANTI DENGAN DATA FIREBASE KAMU ===
+    // === FIREBASE CONFIG ===
     const firebaseConfig = {
         apiKey: "AIzaSyDJ7vrrXLGMZpUv6Gjo6mkeYz0u0X9bNZc",
         databaseURL: "https://awawagetkey-default-rtdb.asia-southeast1.firebasedatabase.app/",
     };
     firebase.initializeApp(firebaseConfig);
 
+    const EXPIRY_HOURS = 3; // Berlaku 3 jam
+    let countdownInterval;
+    let cooldownInterval;
+
+    // Cek cooldown saat halaman dimuat
+    window.onload = function() {
+        cekCooldown();
+    };
+
     function beriKey() {
+        const btn = document.getElementById('btnGetKey');
+        btn.disabled = true;
+        btn.textContent = "⏳ Memproses...";
+
         const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
+        const dibuat = new Date().toISOString();
+        const kedaluwarsa = new Date(Date.now() + EXPIRY_HOURS * 60 * 60 * 1000).toISOString();
+
         firebase.database().ref("keys/" + key).set({
             aktif: true,
-            dibuat: new Date().toISOString()
+            dibuat: dibuat,
+            kedaluwarsa: kedaluwarsa
         }).then(() => {
-            document.getElementById("hasil").innerHTML = 
-                `<b>✅ Your Key:</b><br><span style="font-size:20px; color:green; font-weight:bold;">${key}</span><br>Save this key to login!`;
+            // Tampilkan key
+            document.getElementById('keyDisplay').textContent = key;
+            document.getElementById('hasilBox').style.display = 'block';
+            document.getElementById('hasilBox').style.animation = 'fadeIn 0.5s';
+            
+            // Mulai timer hitung mundur
+            mulaiTimer(kedaluwarsa);
+            
+            // Simpan waktu terakhir ambil key untuk cooldown
+            localStorage.setItem('lastKeyTime', Date.now());
+            mulaiCooldown();
+            
+            btn.textContent = "✅ Key Berhasil Dibuat!";
+            setTimeout(() => {
+                btn.textContent = "✅ Dapatkan Key Sekarang";
+                btn.disabled = false;
+            }, 2000);
+        }).catch(err => {
+            alert("❌ Error: " + err.message);
+            btn.textContent = "✅ Dapatkan Key Sekarang";
+            btn.disabled = false;
+        });
+    }
+
+    function mulaiTimer(kedaluwarsaStr) {
+        if (countdownInterval) clearInterval(countdownInterval);
+        
+        const kedaluwarsa = new Date(kedaluwarsaStr);
+        
+        function updateTimer() {
+            const sekarang = new Date();
+            const sisa = kedaluwarsa - sekarang;
+            
+            if (sisa <= 0) {
+                document.getElementById('timerDisplay').textContent = "00:00:00 (Sudah Kedaluwarsa)";
+                clearInterval(countdownInterval);
+                return;
+            }
+            
+            const jam = Math.floor(sisa / (1000 * 60 * 60));
+            const menit = Math.floor((sisa % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((sisa % (1000 * 60)) / 1000);
+            
+            document.getElementById('timerDisplay').textContent = 
+                `${String(jam).padStart(2, '0')}:${String(menit).padStart(2, '0')}:${String(detik).padStart(2, '0')}`;
+        }
+        
+        updateTimer();
+        countdownInterval = setInterval(updateTimer, 1000);
+    }
+
+    function mulaiCooldown() {
+        const cooldownBox = document.getElementById('cooldownBox');
+        const btn = document.getElementById('btnGetKey');
+        cooldownBox.style.display = 'block';
+        btn.style.display = 'none';
+        
+        if (cooldownInterval) clearInterval(cooldownInterval);
+        
+        const cooldownMs = EXPIRY_HOURS * 60 * 60 * 1000;
+        const akhirCooldown = Date.now() + cooldownMs;
+        
+        function updateCooldown() {
+            const sekarang = Date.now();
+            const sisa = akhirCooldown - sekarang;
+            
+            if (sisa <= 0) {
+                cooldownBox.style.display = 'none';
+                btn.style.display = 'block';
+                clearInterval(cooldownInterval);
+                return;
+            }
+            
+            const jam = Math.floor(sisa / (1000 * 60 * 60));
+            const menit = Math.floor((sisa % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((sisa % (1000 * 60)) / 1000);
+            
+            document.getElementById('cooldownTime').textContent = 
+                `${String(jam).padStart(2, '0')}:${String(menit).padStart(2, '0')}:${String(detik).padStart(2, '0')}`;
+        }
+        
+        updateCooldown();
+        cooldownInterval = setInterval(updateCooldown, 1000);
+    }
+
+    function cekCooldown() {
+        const lastTime = localStorage.getItem('lastKeyTime');
+        if (lastTime) {
+            const cooldownMs = EXPIRY_HOURS * 60 * 60 * 1000;
+            const sisa = parseInt(lastTime) + cooldownMs - Date.now();
+            if (sisa > 0) {
+                mulaiCooldown();
+            }
+        }
+    }
+
+    function salinKey() {
+        const keyText = document.getElementById('keyDisplay').textContent;
+        navigator.clipboard.writeText(keyText).then(() => {
+            alert("✅ Key berhasil disalin: " + keyText);
+        }).catch(() => {
+            alert("Gagal menyalin, silakan salin manual: " + keyText);
         });
     }
     </script>
