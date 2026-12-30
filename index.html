@@ -76,29 +76,19 @@
             font-size: 14px;
             margin: 8px 0;
         }
-        .link-box {
-            background: #fff8e1;
-            border-left: 4px solid #ffb300;
+        .cooldown-box {
+            background: #ffebee;
+            border-left: 4px solid #e53935;
             padding: 16px 18px;
             border-radius: 12px;
             margin-bottom: 24px;
             text-align: left;
+            display:none;
         }
-        .link-box p {
-            color: #e65100;
+        .cooldown-box p {
+            color: #b71c1c;
             font-size: 14px;
             margin: 8px 0;
-        }
-        .link-btn {
-            display:block;
-            text-align:center;
-            text-decoration:none;
-            background: linear-gradient(135deg, #ffb300 0%, #ff6f00 100%);
-            color:white;
-            padding:14px;
-            border-radius:12px;
-            font-weight:600;
-            margin:12px 0;
         }
         .btn {
             background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
@@ -159,7 +149,6 @@
             <div class="lang-dropdown" id="langMenu">
                 <div class="lang-option" data-lang="id">🇮🇩 Indonesia</div>
                 <div class="lang-option" data-lang="en">🇬🇧 English</div>
-                <div class="lang-option" data-lang="es">🇪🇸 Español</div>
             </div>
         </div>
         <div class="logo">🔑</div>
@@ -167,19 +156,19 @@
         <p class="subtitle" id="subjudul">Buat dan kelola key akses dengan mudah</p>
         
         <div class="info-box" id="infoBox">
-            <p id="info1">⏰ <strong>Durasi:</strong> 3 Jam per key</p>
-            <p id="info2">📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
-            <p id="info3">🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
-            <p id="info4">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
-            <p id="info5">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
+            <p id="info1">⏰ <strong>Durasi Aktif Setelah Login:</strong> 3 Jam per key</p>
+            <p id="info2">⌛ <strong>Batas Tanpa Login:</strong> Key kadaluarsa jika 30 menit tidak ada perangkat yang login</p>
+            <p id="info3">📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
+            <p id="info4">🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
+            <p id="info5">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
+            <p id="info6">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
         </div>
 
-        <div class="link-box" id="linkBox">
-            <p id="linkText">⚠️ Kamu harus melewati link terlebih dahulu sebelum bisa mendapatkan key!</p>
-            <a class="link-btn" id="linkBtn" href="https://go.move2link.co/?to=aHR0cHM6Ly9hd2F3YXVweXktd2ViLmdpdGh1Yi5pby9Bd2F3YWdldGtleS5naXRodWIuaW8v&locale=id&pid=9594" target="_blank">🔗 Buka Link Sekarang</a>
+        <div class="cooldown-box" id="cooldownBox">
+            <p id="cooldownText">⌛ Kamu baru bisa mendapatkan key lagi setelah: <strong id="cooldownTimer"></strong></p>
         </div>
         
-        <button id="btnGetKey" class="btn" disabled>✅ Dapatkan Key Sekarang</button>
+        <button id="btnGetKey" class="btn">✅ Dapatkan Key Sekarang</button>
         
         <div id="hasilBox" class="hasil">
             <div class="key-label" id="labelHasil">✅ Key Kamu Berhasil Dibuat:</div>
@@ -189,11 +178,12 @@
             <div class="divider"></div>
             
             <div class="expire-info" id="infoHasil">
-                ⏰ Durasi Berlaku: <strong>3 Jam</strong><br>
+                ⏰ Durasi Aktif Setelah Login: <strong>3 Jam</strong><br>
+                ⌛ Kadaluarsa jika <strong>30 menit</strong> tidak ada perangkat yang login<br>
                 📱 Maksimal: <strong>1 Perangkat</strong> per key<br>
                 📅 Waktu Dibuat: <strong id="waktuBuat">—</strong><br>
                 🔑 ID Key: <strong id="idKey">—</strong><br>
-                ⚠️ Key berlaku sejak pertama kali digunakan
+                ⚠️ Key mulai menghitung durasi 3 jam saat pertama kali perangkat login
             </div>
         </div>
         
@@ -207,65 +197,60 @@
         id: {
             judul: "Dapatkan Key Akses",
             subjudul: "Buat dan kelola key akses dengan mudah",
-            info1: "⏰ <strong>Durasi:</strong> 3 Jam per key",
-            info2: "📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key",
-            info3: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
-            info4: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
-            info5: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
-            linkText: "⚠️ Kamu harus melewati link terlebih dahulu sebelum bisa mendapatkan key!",
-            linkBtn: "🔗 Buka Link Sekarang",
+            info1: "⏰ <strong>Durasi Aktif Setelah Login:</strong> 3 Jam per key",
+            info2: "⌛ <strong>Batas Tanpa Login:</strong> Key kadaluarsa jika 30 menit tidak ada perangkat yang login",
+            info3: "📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key",
+            info4: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
+            info5: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
+            info6: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
+            cooldownText: "⌛ Kamu baru bisa mendapatkan key lagi setelah: <strong id=\"cooldownTimer\"></strong>",
             btnDapatkan: "✅ Dapatkan Key Sekarang",
             btnMemproses: "⏳ Memproses...",
             labelHasil: "✅ Key Kamu Berhasil Dibuat:",
             btnSalin: "📋 Salin Key ke Clipboard",
-            infoHasil: "⏰ Durasi Berlaku: <strong>3 Jam</strong><br>📱 Maksimal: <strong>1 Perangkat</strong> per key<br>📅 Waktu Dibuat: <strong id=\"waktuBuat\">—</strong><br>🔑 ID Key: <strong id=\"idKey\">—</strong><br>⚠️ Key berlaku sejak pertama kali digunakan",
-            alertSukses: "✅ Key berhasil disalin!\n\n🔑 Key: {key}\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.",
+            infoHasil: "⏰ Durasi Aktif Setelah Login: <strong>3 Jam</strong><br>⌛ Kadaluarsa jika <strong>30 menit</strong> tidak ada perangkat yang login<br>📱 Maksimal: <strong>1 Perangkat</strong> per key<br>📅 Waktu Dibuat: <strong id=\"waktuBuat\">—</strong><br>🔑 ID Key: <strong id=\"idKey\">—</strong><br>⚠️ Key mulai menghitung durasi 3 jam saat pertama kali perangkat login",
+            alertSukses: "✅ Key berhasil disalin!\n\n🔑 Key: {key}\n⏰ Durasi Aktif Setelah Login: 3 Jam\n⌛ Kadaluarsa jika 30 menit tidak ada perangkat login\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan mulai menghitung waktu saat pertama kali perangkat login.",
             alertGagalSalin: "Gagal menyalin, silakan salin manual: ",
             alertError: "❌ Error: "
         },
         en: {
             judul: "Get Access Key",
             subjudul: "Create and manage access keys easily",
-            info1: "⏰ <strong>Duration:</strong> 3 Hours per key",
-            info2: "📱 <strong>Device Limit:</strong> 1 Device / Key",
-            info3: "🔒 <strong>Status:</strong> Secure & encrypted key",
-            info4: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
-            info5: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
-            linkText: "⚠️ You must visit the link first before you can get the key!",
-            linkBtn: "🔗 Open Link Now",
+            info1: "⏰ <strong>Active Duration After Login:</strong> 3 Hours per key",
+            info2: "⌛ <strong>No Login Limit:</strong> Key expires if no device logs in for 30 minutes",
+            info3: "📱 <strong>Device Limit:</strong> 1 Device / Key",
+            info4: "🔒 <strong>Status:</strong> Secure & encrypted key",
+            info5: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
+            info6: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
+            cooldownText: "⌛ You can get a new key again after: <strong id=\"cooldownTimer\"></strong>",
             btnDapatkan: "✅ Get Key Now",
             btnMemproses: "⏳ Processing...",
             labelHasil: "✅ Your Key has been created:",
             btnSalin: "📋 Copy Key to Clipboard",
-            infoHasil: "⏰ Valid Duration: <strong>3 Hours</strong><br>📱 Max: <strong>1 Device</strong> per key<br>📅 Created At: <strong id=\"waktuBuat\">—</strong><br>🔑 Key ID: <strong id=\"idKey\">—</strong><br>⚠️ Key becomes active on first use",
-            alertSukses: "✅ Key copied successfully!\n\n🔑 Key: {key}\n⏰ Duration: 3 Hours\n📱 Max 1 Device\n\nUse it soon, the key activates on first use.",
+            infoHasil: "⏰ Active Duration After Login: <strong>3 Hours</strong><br>⌛ Expires if <strong>30 minutes</strong> without any device login<br>📱 Max: <strong>1 Device</strong> per key<br>📅 Created At: <strong id=\"waktuBuat\">—</strong><br>🔑 Key ID: <strong id=\"idKey\">—</strong><br>⚠️ The 3‑hour timer starts when a device logs in for the first time",
+            alertSukses: "✅ Key copied successfully!\n\n🔑 Key: {key}\n⏰ Active Duration After Login: 3 Hours\n⌛ Expires if 30 minutes without device login\n📱 Max 1 Device\n\nUse it soon, the timer starts on the first device login.",
             alertGagalSalin: "Failed to copy, please copy manually: ",
-            alertError: "❌ Error: "
-        },
-        es: {
-            judul: "Obtener Clave de Acceso",
-            subjudul: "Crea y gestiona claves de acceso fácilmente",
-            info1: "⏰ <strong>Duración:</strong> 3 Horas por clave",
-            info2: "📱 <strong>Límite de Dispositivos:</strong> 1 Dispositivo / Clave",
-            info3: "🔒 <strong>Estado:</strong> Clave segura y cifrada",
-            info4: "🔑 <strong>Formato:</strong> AWAWA-XXXXXXXX",
-            info5: "📤 <strong>Guardado en:</strong> Base de Datos en Tiempo Real Firebase",
-            linkText: "⚠️ ¡Debes visitar el enlace primero antes de obtener la clave!",
-            linkBtn: "🔗 Abrir Enlace Ahora",
-            btnDapatkan: "✅ Obtener Clave Ahora",
-            btnMemproses: "⏳ Procesando...",
-            labelHasil: "✅ Tu clave ha sido creada:",
-            btnSalin: "📋 Copiar clave al portapapeles",
-            infoHasil: "⏰ Duración válida: <strong>3 Horas</strong><br>📱 Máximo: <strong>1 Dispositivo</strong> por clave<br>📅 Creado: <strong id=\"waktuBuat\">—</strong><br>🔑 ID Clave: <strong id=\"idKey\">—</strong><br>⚠️ La clave se activa al primer uso",
-            alertSukses: "✅ ¡Clave copiada!\n\n🔑 Clave: {key}\n⏰ Duración: 3 Horas\n📱 Máximo 1 dispositivo\n\nÚsala pronto, se activa al primer uso.",
-            alertGagalSalin: "No se pudo copiar, cópialo manualmente: ",
             alertError: "❌ Error: "
         }
     };
 
+    const SPECIAL_DEVICE = "d7010cdbfd443d4d";
+    const COOLDOWN_TIME = 3 * 60 * 60 * 1000;
+    const DEVICE_ID = (() => {
+        let id = localStorage.getItem("device_id");
+        if (!id) {
+            id = Math.random().toString(36).substring(2, 18);
+            localStorage.setItem("device_id", id);
+        }
+        return id;
+    })();
+
     let bahasaSaatIni = "id";
     const langToggle = document.getElementById("langToggle");
     const langMenu = document.getElementById("langMenu");
+    const btnGetKey = document.getElementById('btnGetKey');
+    const cooldownBox = document.getElementById('cooldownBox');
+    const cooldownTimer = document.getElementById('cooldownTimer');
 
     langToggle.addEventListener("click", function(){
         if(langMenu.style.display === "block"){
@@ -286,8 +271,8 @@
             document.getElementById("info3").innerHTML = t.info3;
             document.getElementById("info4").innerHTML = t.info4;
             document.getElementById("info5").innerHTML = t.info5;
-            document.getElementById("linkText").innerText = t.linkText;
-            document.getElementById("linkBtn").innerText = t.linkBtn;
+            document.getElementById("info6").innerHTML = t.info6;
+            document.getElementById("cooldownText").innerHTML = t.cooldownText;
             document.getElementById("btnGetKey").innerText = t.btnDapatkan;
             document.getElementById("labelHasil").innerText = t.labelHasil;
             document.getElementById("btnSalin").innerText = t.btnSalin;
@@ -302,18 +287,49 @@
     };
     firebase.initializeApp(firebaseConfig);
 
-    const DURATION_VALUE = 3;
-    const DURATION_UNIT = "hours";
+    const DURATION_AFTER_LOGIN = 3 * 60 * 60 * 1000;
+    const EXPIRE_WITHOUT_LOGIN = 30 * 60 * 1000;
     const MAX_DEVICES = 1;
 
-    const linkBtn = document.getElementById('linkBtn');
-    const btnGetKey = document.getElementById('btnGetKey');
+    function formatTime(ms) {
+        const h = Math.floor(ms / 3600000);
+        const m = Math.floor((ms % 3600000) / 60000);
+        const s = Math.floor((ms % 60000) / 1000);
+        return `${h}j ${m}m ${s}d`;
+    }
 
-    linkBtn.addEventListener('click', function () {
-        setTimeout(function () {
+    function checkCooldown() {
+        if (DEVICE_ID === SPECIAL_DEVICE) {
+            cooldownBox.style.display = "none";
             btnGetKey.disabled = false;
-        }, 1500);
-    });
+            return;
+        }
+        const lastGet = parseInt(localStorage.getItem("last_get_key") || "0");
+        const now = Date.now();
+        const diff = now - lastGet;
+        if (diff < COOLDOWN_TIME) {
+            cooldownBox.style.display = "block";
+            btnGetKey.disabled = true;
+            const remaining = COOLDOWN_TIME - diff;
+            cooldownTimer.textContent = formatTime(remaining);
+            const countdown = setInterval(() => {
+                const newDiff = Date.now() - lastGet;
+                const newRem = COOLDOWN_TIME - newDiff;
+                if (newRem <= 0) {
+                    clearInterval(countdown);
+                    cooldownBox.style.display = "none";
+                    btnGetKey.disabled = false;
+                } else {
+                    cooldownTimer.textContent = formatTime(newRem);
+                }
+            }, 1000);
+        } else {
+            cooldownBox.style.display = "none";
+            btnGetKey.disabled = false;
+        }
+    }
+
+    checkCooldown();
 
     document.getElementById('btnGetKey').addEventListener('click', function() {
         const btn = document.getElementById('btnGetKey');
@@ -323,46 +339,49 @@
         const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
         const waktuSekarang = firebase.database.ServerValue.TIMESTAMP;
         const waktuLocal = new Date().toLocaleString('id-ID', {
-            dateStyle: 'full',
-            timeStyle: 'short'
-        });
+    dateStyle: 'full',
+    timeStyle: 'short'
+});
 
-        firebase.database().ref("keys/" + key).set({
-            activated: false,
-            createdAt: waktuSekarang,
-            startedAt: 0,
-            expiresAt: 0,
-            deviceLimit: MAX_DEVICES,
-            devices: {},
-            duration: {
-                unit: DURATION_UNIT,
-                value: DURATION_VALUE
-            },
-            notes: "",
-            status: "active"
-        }).then(() => {
-            document.getElementById('keyDisplay').textContent = key;
-            document.getElementById('waktuBuat').textContent = waktuLocal;
-           document.getElementById('waktuBuat').textContent = waktuLocal;
-            document.getElementById('idKey').textContent = key;
-            document.getElementById('hasilBox').style.display = 'block';
-            btn.style.display = 'none';
-        }).catch(err => {
-            alert(terjemahan[bahasaSaatIni].alertError + err.message);
-            btn.textContent = terjemahan[bahasaSaatIni].btnDapatkan;
-            btn.disabled = false;
-        });
+firebase.database().ref("keys/" + key).set({
+    activated: false,
+    createdAt: waktuSekarang,
+    firstLoginAt: 0,
+    lastLoginAt: waktuSekarang,
+    startedAt: 0,
+    expiresAt: 0,
+    deviceLimit: MAX_DEVICES,
+    devices: {},
+    duration: {
+        afterLogin: DURATION_AFTER_LOGIN,
+        expireWithoutLogin: EXPIRE_WITHOUT_LOGIN
+    },
+    notes: "",
+    status: "active"
+}).then(() => {
+    if (DEVICE_ID !== SPECIAL_DEVICE) {
+        localStorage.setItem("last_get_key", Date.now().toString());
+    }
+    document.getElementById('keyDisplay').textContent = key;
+    document.getElementById('waktuBuat').textContent = waktuLocal;
+    document.getElementById('idKey').textContent = key;
+    document.getElementById('hasilBox').style.display = 'block';
+    btn.style.display = 'none';
+}).catch(err => {
+    alert(terjemahan[bahasaSaatIni].alertError + err.message);
+    btn.textContent = terjemahan[bahasaSaatIni].btnDapatkan;
+    btn.disabled = false;
+});
+});
+
+document.getElementById('btnSalin').addEventListener('click', function() {
+    const keyText = document.getElementById('keyDisplay').textContent;
+    navigator.clipboard.writeText(keyText).then(() => {
+        alert(terjemahan[bahasaSaatIni].alertSukses.replace("{key}", keyText));
+    }).catch(() => {
+        alert(terjemahan[bahasaSaatIni].alertGagalSalin + keyText);
     });
-    
-    document.getElementById('btnSalin').addEventListener('click', function() {
-        const keyText = document.getElementById('keyDisplay').textContent;
-        navigator.clipboard.writeText(keyText).then(() => {
-            alert(terjemahan[bahasaSaatIni].alertSukses.replace("{key}", keyText));
-        }).catch(() => {
-            alert(terjemahan[bahasaSaatIni].alertGagalSalin + keyText);
-        });
-    });
-    </script>
+});
+</script>
 </body>
 </html>
-
