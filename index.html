@@ -176,7 +176,7 @@
 
         <div class="link-box" id="linkBox">
             <p id="linkText">⚠️ Kamu harus melewati link terlebih dahulu sebelum bisa mendapatkan key!</p>
-            <a class="link-btn" id="linkBtn" href="https://move2link.co/GetKeyHostHtlV2" target="_blank">🔗 Buka Link Sekarang</a>
+            <a class="link-btn" id="linkBtn" href="https://go.move2link.co/?to=aHR0cHM6Ly9hd2F3YXVweXktd2ViLmdpdGh1Yi5pby9Bd2F3YWdldGtleS5naXRodWIuaW8v&locale=id&pid=9594" target="_blank">🔗 Buka Link Sekarang</a>
         </div>
         
         <button id="btnGetKey" class="btn" disabled>✅ Dapatkan Key Sekarang</button>
@@ -309,7 +309,6 @@
     const linkBtn = document.getElementById('linkBtn');
     const btnGetKey = document.getElementById('btnGetKey');
 
-    // Saat link diklik, aktifkan tombol dapatkan key
     linkBtn.addEventListener('click', function () {
         setTimeout(function () {
             btnGetKey.disabled = false;
@@ -344,6 +343,7 @@
         }).then(() => {
             document.getElementById('keyDisplay').textContent = key;
             document.getElementById('waktuBuat').textContent = waktuLocal;
+           document.getElementById('waktuBuat').textContent = waktuLocal;
             document.getElementById('idKey').textContent = key;
             document.getElementById('hasilBox').style.display = 'block';
             btn.style.display = 'none';
@@ -365,3 +365,4 @@
     </script>
 </body>
 </html>
+
