@@ -76,6 +76,30 @@
             font-size: 14px;
             margin: 8px 0;
         }
+        .link-box {
+            background: #fff8e1;
+            border-left: 4px solid #ffb300;
+            padding: 16px 18px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: left;
+        }
+        .link-box p {
+            color: #e65100;
+            font-size: 14px;
+            margin: 8px 0;
+        }
+        .link-btn {
+            display:block;
+            text-align:center;
+            text-decoration:none;
+            background: linear-gradient(135deg, #ffb300 0%, #ff6f00 100%);
+            color:white;
+            padding:14px;
+            border-radius:12px;
+            font-weight:600;
+            margin:12px 0;
+        }
         .btn {
             background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
             color: white; border: none; padding: 18px 32px;
@@ -149,8 +173,13 @@
             <p id="info4">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
             <p id="info5">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
         </div>
+
+        <div class="link-box" id="linkBox">
+            <p id="linkText">⚠️ Kamu harus melewati link terlebih dahulu sebelum bisa mendapatkan key!</p>
+            <a class="link-btn" id="linkBtn" href="https://move2link.co/GetKeyHostHtmlV2L" target="_blank">🔗 Buka Link Sekarang</a>
+        </div>
         
-        <button id="btnGetKey" class="btn">✅ Dapatkan Key Sekarang</button>
+        <button id="btnGetKey" class="btn" disabled>✅ Dapatkan Key Sekarang</button>
         
         <div id="hasilBox" class="hasil">
             <div class="key-label" id="labelHasil">✅ Key Kamu Berhasil Dibuat:</div>
@@ -183,6 +212,8 @@
             info3: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
             info4: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
             info5: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
+            linkText: "⚠️ Kamu harus melewati link terlebih dahulu sebelum bisa mendapatkan key!",
+            linkBtn: "🔗 Buka Link Sekarang",
             btnDapatkan: "✅ Dapatkan Key Sekarang",
             btnMemproses: "⏳ Memproses...",
             labelHasil: "✅ Key Kamu Berhasil Dibuat:",
@@ -200,6 +231,8 @@
             info3: "🔒 <strong>Status:</strong> Secure & encrypted key",
             info4: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
             info5: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
+            linkText: "⚠️ You must visit the link first before you can get the key!",
+            linkBtn: "🔗 Open Link Now",
             btnDapatkan: "✅ Get Key Now",
             btnMemproses: "⏳ Processing...",
             labelHasil: "✅ Your Key has been created:",
@@ -217,6 +250,8 @@
             info3: "🔒 <strong>Estado:</strong> Clave segura y cifrada",
             info4: "🔑 <strong>Formato:</strong> AWAWA-XXXXXXXX",
             info5: "📤 <strong>Guardado en:</strong> Base de Datos en Tiempo Real Firebase",
+            linkText: "⚠️ ¡Debes visitar el enlace primero antes de obtener la clave!",
+            linkBtn: "🔗 Abrir Enlace Ahora",
             btnDapatkan: "✅ Obtener Clave Ahora",
             btnMemproses: "⏳ Procesando...",
             labelHasil: "✅ Tu clave ha sido creada:",
@@ -251,6 +286,8 @@
             document.getElementById("info3").innerHTML = t.info3;
             document.getElementById("info4").innerHTML = t.info4;
             document.getElementById("info5").innerHTML = t.info5;
+            document.getElementById("linkText").innerText = t.linkText;
+            document.getElementById("linkBtn").innerText = t.linkBtn;
             document.getElementById("btnGetKey").innerText = t.btnDapatkan;
             document.getElementById("labelHasil").innerText = t.labelHasil;
             document.getElementById("btnSalin").innerText = t.btnSalin;
@@ -268,6 +305,16 @@
     const DURATION_VALUE = 3;
     const DURATION_UNIT = "hours";
     const MAX_DEVICES = 1;
+
+    const linkBtn = document.getElementById('linkBtn');
+    const btnGetKey = document.getElementById('btnGetKey');
+
+    // Saat link diklik, aktifkan tombol dapatkan key
+    linkBtn.addEventListener('click', function () {
+        setTimeout(function () {
+            btnGetKey.disabled = false;
+        }, 1500);
+    });
 
     document.getElementById('btnGetKey').addEventListener('click', function() {
         const btn = document.getElementById('btnGetKey');
