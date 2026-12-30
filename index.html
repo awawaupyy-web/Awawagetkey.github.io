@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dapatkan Key — Awawacracked</title>
+    <title>AWAWA Key System</title>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
     <style>
@@ -14,142 +14,288 @@
         }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            background: linear-gradient(135deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
             min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+        /* Animasi latar belakang */
+        .bg-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            animation: gridMove 20s linear infinite;
+            pointer-events: none;
+        }
+        @keyframes gridMove {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(40px); }
+        }
+        .glow-orb {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(0, 212, 255, 0.15), transparent 70%);
+            border-radius: 50%;
+            top: 10%;
+            right: 10%;
+            filter: blur(40px);
+            animation: pulse 4s ease-in-out infinite;
+            pointer-events: none;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; transform: scale(1); }
+            50% { opacity: 0.8; transform: scale(1.2); }
         }
         .container {
-            background: #fff;
-            border-radius: 16px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
-            padding: 40px 30px;
-            max-width: 420px;
+            background: rgba(15, 12, 41, 0.85);
+            border: 1px solid rgba(0, 212, 255, 0.3);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 40px rgba(0, 212, 255, 0.1),
+                inset 0 0 60px rgba(0, 212, 255, 0.05);
+            padding: 50px 35px;
+            max-width: 450px;
             width: 100%;
             text-align: center;
+            position: relative;
+            z-index: 10;
+            backdrop-filter: blur(10px);
         }
-        .logo {
+        .corner {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            border-color: #00d4ff;
+            border-style: solid;
+        }
+        .corner-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+        .corner-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; }
+        .corner-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; }
+        .corner-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+        
+        .logo-container {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        .logo-ring {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 90px;
+            height: 90px;
+            border: 2px solid rgba(0, 212, 255, 0.3);
+            border-radius: 50%;
+            animation: spin 10s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        .logo-key {
             font-size: 48px;
-            margin-bottom: 10px;
+            position: relative;
+            z-index: 2;
+            filter: drop-shadow(0 0 10px #00d4ff);
         }
         h2 {
-            color: #1a1a2e;
-            font-size: 24px;
-            margin-bottom: 10px;
+            color: #00d4ff;
+            font-size: 26px;
+            margin-bottom: 8px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 20px rgba(0, 212, 255, 0.5);
         }
         .subtitle {
-            color: #666;
+            color: #b0b0d0;
             font-size: 14px;
-            margin-bottom: 30px;
+            margin-bottom: 35px;
+            line-height: 1.6;
         }
         .btn {
-            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-            color: white;
+            background: linear-gradient(135deg, #00d4ff 0%, #0099cc 100%);
+            color: #000;
             border: none;
-            padding: 16px 32px;
-            font-size: 18px;
-            font-weight: 600;
-            border-radius: 12px;
+            padding: 18px 36px;
+            font-size: 17px;
+            font-weight: 700;
+            border-radius: 10px;
             cursor: pointer;
             width: 100%;
-            transition: transform 0.2s, box-shadow 0.2s;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 1px;
+        }
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        .btn:hover::before {
+            left: 100%;
         }
         .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 212, 255, 0.4);
         }
         .btn:disabled {
-            background: #ccc;
+            background: linear-gradient(135deg, #3a3a5c 0%, #2a2a4c 100%);
+            color: #888899;
             cursor: not-allowed;
             transform: none;
             box-shadow: none;
         }
         .hasil {
             margin-top: 30px;
-            padding: 20px;
-            background: #f0fff4;
-            border: 2px solid #25d366;
+            padding: 25px;
+            background: rgba(0, 212, 255, 0.05);
+            border: 1px solid rgba(0, 212, 255, 0.4);
             border-radius: 12px;
             display: none;
+            animation: fadeIn 0.5s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         .key-label {
-            font-size: 14px;
-            color: #2e7d32;
-            margin-bottom: 8px;
+            font-size: 13px;
+            color: #00d4ff;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 10px;
         }
         .key-value {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: bold;
-            color: #1b5e20;
-            letter-spacing: 2px;
-            padding: 10px;
-            background: #c8e6c9;
+            color: #ffffff;
+            letter-spacing: 3px;
+            padding: 15px 10px;
+            background: rgba(0, 0, 0, 0.4);
             border-radius: 8px;
             word-break: break-all;
-            margin-bottom: 10px;
+            margin-bottom: 15px;
+            font-family: 'Courier New', monospace;
+            border: 1px dashed rgba(0, 212, 255, 0.3);
         }
         .expire-info {
             font-size: 13px;
-            color: #e65100;
-            background: #fff3e0;
-            padding: 8px;
+            color: #ffcc00;
+            background: rgba(255, 204, 0, 0.1);
+            padding: 10px;
             border-radius: 6px;
-            margin-top: 10px;
+            margin-top: 12px;
+            border-left: 3px solid #ffcc00;
         }
         .copy-btn {
-            margin-top: 10px;
-            background: #1976d2;
-            color: white;
-            border: none;
-            padding: 8px 16px;
+            background: rgba(0, 212, 255, 0.2);
+            color: #00d4ff;
+            border: 1px solid #00d4ff;
+            padding: 10px 20px;
             border-radius: 6px;
             cursor: pointer;
             font-size: 14px;
+            transition: all 0.2s;
         }
         .copy-btn:hover {
-            background: #1565c0;
+            background: rgba(0, 212, 255, 0.4);
         }
         .cooldown {
-            margin-top: 20px;
-            padding: 15px;
-            background: #fff8e1;
-            border-radius: 8px;
-            color: #e65100;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(255, 170, 0, 0.08);
+            border: 1px solid rgba(255, 170, 0, 0.3);
+            border-radius: 10px;
+            color: #ffaa00;
             font-size: 14px;
             display: none;
         }
+        .cooldown-timer {
+            font-size: 24px;
+            font-weight: bold;
+            margin-top: 8px;
+            font-family: 'Courier New', monospace;
+        }
         .footer {
-            margin-top: 30px;
+            margin-top: 35px;
             font-size: 12px;
-            color: #999;
+            color: #555577;
+        }
+        .status-online {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #00ff88;
+            border-radius: 50%;
+            margin-right: 6px;
+            animation: blink 2s infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
         }
     </style>
 </head>
 <body>
+    <div class="bg-grid"></div>
+    <div class="glow-orb"></div>
+
     <div class="container">
-        <div class="logo">🔑</div>
-        <h2>Dapatkan Key Akses</h2>
-        <p class="subtitle">Klik tombol di bawah untuk mendapatkan key.<br>Setiap key berlaku selama <strong>3 jam</strong> setelah dibuat.</p>
+        <div class="corner corner-tl"></div>
+        <div class="corner corner-tr"></div>
+        <div class="corner corner-bl"></div>
+        <div class="corner corner-br"></div>
+
+        <div class="logo-container">
+            <div class="logo-ring"></div>
+            <div class="logo-key">🔑</div>
+        </div>
         
-        <button id="btnGetKey" class="btn" onclick="beriKey()">✅ Dapatkan Key Sekarang</button>
+        <h2>System Key Generator</h2>
+        <p class="subtitle">
+            <span class="status-online"></span> Server Online & Terhubung<br>
+            Setiap key berlaku selama <strong style="color:#00d4ff">3 jam</strong> setelah diaktivasi
+        </p>
+        
+        <button id="btnGetKey" class="btn" onclick="beriKey()">⚡ GENERATE KEY</button>
         
         <div id="cooldownBox" class="cooldown">
-            ⏳ Silakan tunggu <span id="cooldownTime">00:00:00</span> sebelum meminta key baru
+            ⏳ Sistem sedang memproses permintaan sebelumnya<br>
+            Silakan tunggu
+            <div class="cooldown-timer" id="cooldownTime">03:00:00</div>
         </div>
         
         <div id="hasilBox" class="hasil">
-            <div class="key-label">✅ Key Kamu:</div>
+            <div class="key-label">📡 Key Generated — Simpan dengan baik</div>
             <div id="keyDisplay" class="key-value"></div>
-            <button class="copy-btn" onclick="salinKey()">📋 Salin Key</button>
+            <button class="copy-btn" onclick="salinKey()">📋 Salin ke Clipboard</button>
             <div class="expire-info">
-                ⏰ Key ini akan kedaluwarsa dalam: <span id="timerDisplay">03:00:00</span>
+                ⏰ Waktu berlaku: <span id="timerDisplay">03:00:00</span><br>
+                <small>Data tersimpan di server — APK akan membaca sisa waktu otomatis</small>
             </div>
         </div>
         
         <div class="footer">
-            © 2025 Awawacracked — Semua Hak Dilindungi
+            AWAWA Key System v2.0 © 2025<br>
+            Terhubung ke Firebase Realtime Database
         </div>
     </div>
 
@@ -161,11 +307,10 @@
     };
     firebase.initializeApp(firebaseConfig);
 
-    const EXPIRY_HOURS = 3; // Berlaku 3 jam
+    const EXPIRY_HOURS = 3;
     let countdownInterval;
     let cooldownInterval;
 
-    // Cek cooldown saat halaman dimuat
     window.onload = function() {
         cekCooldown();
     };
@@ -173,44 +318,41 @@
     function beriKey() {
         const btn = document.getElementById('btnGetKey');
         btn.disabled = true;
-        btn.textContent = "⏳ Memproses...";
+        btn.innerHTML = "⏳ Memproses...";
 
         const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
         const dibuat = new Date().toISOString();
         const kedaluwarsa = new Date(Date.now() + EXPIRY_HOURS * 60 * 60 * 1000).toISOString();
 
-        firebase.database().ref("keys/" + key).set({
+        // Simpan ke Firebase — APK kamu BISA BACA data ini!
+        firebase.database().ref("active_keys/" + key).set({
             aktif: true,
             dibuat: dibuat,
-            kedaluwarsa: kedaluwarsa
+            kedaluwarsa: kedaluwarsa,
+            dibuatOleh: navigator.userAgent.substring(0, 50)
         }).then(() => {
-            // Tampilkan key
             document.getElementById('keyDisplay').textContent = key;
             document.getElementById('hasilBox').style.display = 'block';
-            document.getElementById('hasilBox').style.animation = 'fadeIn 0.5s';
             
-            // Mulai timer hitung mundur
             mulaiTimer(kedaluwarsa);
             
-            // Simpan waktu terakhir ambil key untuk cooldown
             localStorage.setItem('lastKeyTime', Date.now());
             mulaiCooldown();
             
-            btn.textContent = "✅ Key Berhasil Dibuat!";
+            btn.innerHTML = "✅ KEY BERHASIL DIBUAT";
             setTimeout(() => {
-                btn.textContent = "✅ Dapatkan Key Sekarang";
+                btn.innerHTML = "⚡ GENERATE KEY";
                 btn.disabled = false;
-            }, 2000);
+            }, 2500);
         }).catch(err => {
             alert("❌ Error: " + err.message);
-            btn.textContent = "✅ Dapatkan Key Sekarang";
+            btn.innerHTML = "⚡ GENERATE KEY";
             btn.disabled = false;
         });
     }
 
     function mulaiTimer(kedaluwarsaStr) {
         if (countdownInterval) clearInterval(countdownInterval);
-        
         const kedaluwarsa = new Date(kedaluwarsaStr);
         
         function updateTimer() {
@@ -218,7 +360,7 @@
             const sisa = kedaluwarsa - sekarang;
             
             if (sisa <= 0) {
-                document.getElementById('timerDisplay').textContent = "00:00:00 (Sudah Kedaluwarsa)";
+                document.getElementById('timerDisplay').textContent = "Sudah Kedaluwarsa";
                 clearInterval(countdownInterval);
                 return;
             }
@@ -242,7 +384,6 @@
         btn.style.display = 'none';
         
         if (cooldownInterval) clearInterval(cooldownInterval);
-        
         const cooldownMs = EXPIRY_HOURS * 60 * 60 * 1000;
         const akhirCooldown = Date.now() + cooldownMs;
         
@@ -283,9 +424,9 @@
     function salinKey() {
         const keyText = document.getElementById('keyDisplay').textContent;
         navigator.clipboard.writeText(keyText).then(() => {
-            alert("✅ Key berhasil disalin: " + keyText);
+            alert("✅ Key berhasil disalin!\n\n" + keyText + "\n\nGunakan di aplikasi sebelum kedaluwarsa ya
         }).catch(() => {
-            alert("Gagal menyalin, silakan salin manual: " + keyText);
+            alert("✅ Key: " + keyText + "\n(Salin manual jika perlu)");
         });
     }
     </script>
