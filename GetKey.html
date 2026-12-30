@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Get Key</title>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+</head>
+<body style="text-align:center; padding:50px; font-family:Arial;">
+    <h2>Click the button below to get the Key</h2>
+    <button onclick="beriKey()" style="padding:15px 30px; font-size:18px; background:#25d366; color:white; border:none; border-radius:5px; cursor:pointer;">✅ Click Here to Get Key</button>
+    <p id="hasil" style="margin-top:20px; font-size:16px;"></p>
+
+    <script>
+    // === GANTI DENGAN DATA FIREBASE KAMU ===
+    const firebaseConfig = {
+        apiKey: "AIzaSyDJ7vrrXLGMZpUv6Gjo6mkeYz0u0X9bNZc",
+        databaseURL: "https://awawagetkey-default-rtdb.asia-southeast1.firebasedatabase.app/",
+    };
+    firebase.initializeApp(firebaseConfig);
+
+    function beriKey() {
+        const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
+        firebase.database().ref("keys/" + key).set({
+            aktif: true,
+            dibuat: new Date().toISOString()
+        }).then(() => {
+            document.getElementById("hasil").innerHTML = 
+                `<b>✅ Your Key:</b><br><span style="font-size:20px; color:green; font-weight:bold;">${key}</span><br>Save this key to login!`;
+        });
+    }
+    </script>
+</body>
+</html>
