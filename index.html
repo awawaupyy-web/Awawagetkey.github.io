@@ -294,7 +294,7 @@
         </div>
         
         <div class="footer">
-            AWAWA Key System v2.0 © 2025<br>
+            AWAWA Key System v3.0 © 2025<br>
             Terhubung ke Firebase Realtime Database
         </div>
     </div>
@@ -312,7 +312,7 @@
     let cooldownInterval;
 
     window.onload = function() {
-        cekCooldown();
+        cekCooldownDariServer();
     };
 
     function beriKey() {
@@ -324,31 +324,76 @@
         const dibuat = new Date().toISOString();
         const kedaluwarsa = new Date(Date.now() + EXPIRY_HOURS * 60 * 60 * 1000).toISOString();
 
-        // Simpan ke Firebase — APK kamu BISA BACA data ini!
+        // Simpan key DAN waktu cooldown ke Firebase (SERVER)
         firebase.database().ref("active_keys/" + key).set({
             aktif: true,
             dibuat: dibuat,
             kedaluwarsa: kedaluwarsa,
             dibuatOleh: navigator.userAgent.substring(0, 50)
         }).then(() => {
+            // Simpan waktu terakhir generate key ke server
+            firebase.database().ref("last_generate").set({
+                waktu: Date.now()
+            });
+
             document.getElementById('keyDisplay').textContent = key;
             document.getElementById('hasilBox').style.display = 'block';
             
             mulaiTimer(kedaluwarsa);
-            
-            localStorage.setItem('lastKeyTime', Date.now());
             mulaiCooldown();
             
             btn.innerHTML = "✅ KEY BERHASIL DIBUAT";
             setTimeout(() => {
                 btn.innerHTML = "⚡ GENERATE KEY";
-                btn.disabled = false;
             }, 2500);
         }).catch(err => {
             alert("❌ Error: " + err.message);
             btn.innerHTML = "⚡ GENERATE KEY";
             btn.disabled = false;
         });
+    }
+
+    function cekCooldownDariServer(){
+        firebase.database().ref("last_generate").once('value').then(function(snapshot) {
+            const data = snapshot.val();
+            if(data != null){
+                const waktuTerakhir = data.waktu;
+                const cooldownMs = EXPIRY_HOURS * 60 * 60 * 1000;
+                const sisa = parseInt(waktuTerakhir) + cooldownMs - Date.now();
+                if(sisa > 0){
+                    mulaiCooldownDariWaktu(sisa);
+                }
+            }
+        });
+    }
+
+    function mulaiCooldownDariWaktu(sisaMs){
+        const cooldownBox = document.getElementById('cooldownBox');
+        const btn = document.getElementById('btnGetKey');
+        cooldownBox.style.display = 'block';
+        btn.style.display = 'none';
+        
+        if (cooldownInterval) clearInterval(cooldownInterval);
+        
+        function updateCooldown() {
+            sisaMs = sisaMs - 1000;
+            if (sisaMs <= 0) {
+                cooldownBox.style.display = 'none';
+                btn.style.display = 'block';
+                clearInterval(cooldownInterval);
+                return;
+            }
+            
+            const jam = Math.floor(sisaMs / (1000 * 60 * 60));
+            const menit = Math.floor((sisaMs % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((sisaMs % (1000 * 60)) / 1000);
+            
+            document.getElementById('cooldownTime').textContent = 
+                `${String(jam).padStart(2, '0')}:${String(menit).padStart(2, '0')}:${String(detik).padStart(2, '0')}`;
+        }
+        
+        updateCooldown();
+        cooldownInterval = setInterval(updateCooldown, 1000);
     }
 
     function mulaiTimer(kedaluwarsaStr) {
@@ -378,29 +423,27 @@
     }
 
     function mulaiCooldown() {
-        const cooldownBox = document.getElementById('cooldownBox');
+               const cooldownBox = document.getElementById('cooldownBox');
         const btn = document.getElementById('btnGetKey');
+        const cooldownMs = EXPIRY_HOURS * 60 * 60 * 1000;
+        const sisaMs = cooldownMs;
         cooldownBox.style.display = 'block';
         btn.style.display = 'none';
         
         if (cooldownInterval) clearInterval(cooldownInterval);
-        const cooldownMs = EXPIRY_HOURS * 60 * 60 * 1000;
-        const akhirCooldown = Date.now() + cooldownMs;
         
         function updateCooldown() {
-            const sekarang = Date.now();
-            const sisa = akhirCooldown - sekarang;
-            
-            if (sisa <= 0) {
+            sisaMs = sisaMs - 1000;
+            if (sisaMs <= 0) {
                 cooldownBox.style.display = 'none';
                 btn.style.display = 'block';
                 clearInterval(cooldownInterval);
                 return;
             }
             
-            const jam = Math.floor(sisa / (1000 * 60 * 60));
-            const menit = Math.floor((sisa % (1000 * 60 * 60)) / (1000 * 60));
-            const detik = Math.floor((sisa % (1000 * 60)) / 1000);
+            const jam = Math.floor(sisaMs / (1000 * 60 * 60));
+            const menit = Math.floor((sisaMs % (1000 * 60 * 60)) / (1000 * 60));
+            const detik = Math.floor((sisaMs % (1000 * 60)) / 1000);
             
             document.getElementById('cooldownTime').textContent = 
                 `${String(jam).padStart(2, '0')}:${String(menit).padStart(2, '0')}:${String(detik).padStart(2, '0')}`;
@@ -410,21 +453,10 @@
         cooldownInterval = setInterval(updateCooldown, 1000);
     }
 
-    function cekCooldown() {
-        const lastTime = localStorage.getItem('lastKeyTime');
-        if (lastTime) {
-            const cooldownMs = EXPIRY_HOURS * 60 * 60 * 1000;
-            const sisa = parseInt(lastTime) + cooldownMs - Date.now();
-            if (sisa > 0) {
-                mulaiCooldown();
-            }
-        }
-    }
-
     function salinKey() {
         const keyText = document.getElementById('keyDisplay').textContent;
         navigator.clipboard.writeText(keyText).then(() => {
-            alert("✅ Key berhasil disalin!\n\n" + keyText + "\n\nGunakan di aplikasi sebelum kedaluwarsa ya
+            alert("✅ Key berhasil disalin!\n\n" + keyText + "\n\nGunakan di aplikasi sebelum kedaluwarsa ya");
         }).catch(() => {
             alert("✅ Key: " + keyText + "\n(Salin manual jika perlu)");
         });
