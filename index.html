@@ -66,7 +66,7 @@
         <h2>Lanjutkan</h2>
         <p class="subtitle">Klik tombol di bawah untuk melanjutkan</p>
 
-        <button class="btn" onclick="bukaHalaman()">Buka</button>
+        <button class="btn" onclick="lanjut()">Buka</button>
 
         <div class="footer">
             © 2026 Semua Hak Dilindungi
@@ -74,24 +74,9 @@
     </div>
 
     <script>
-        // Link dipecah & disamarkan, tidak tertulis utuh
-        function ambilLink() {
-            var bagian1 = "https://move2link";
-            var bagian2 = ".co/GetKeyHostHtlV2";
-            return bagian1 + bagian2;
+        function lanjut() {
+            window.open("https://move2link.co/GetKeyHostHtlV2", "_blank");
         }
-        function bukaHalaman() {
-            var linkTujuan = ambilLink();
-            window.open(linkTujuan, "_blank");
-        }
-        // Mencegah klik kanan (untuk orang awam)
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        // Mencegah shortcut F12 (tidak 100% tapi membantu)
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123) {
-                return false;
-            }
-        };
     </script>
 </body>
 </html>
