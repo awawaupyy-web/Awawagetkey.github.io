@@ -37,44 +37,6 @@
                 transform: translateY(0) scale(1);
             }
         }
-        .floating-lang-wrap {
-            position: relative;
-            text-align: right;
-            margin-bottom: 15px;
-            animation: itemMasuk 0.5s ease 0.2s both;
-            z-index: 9999;
-        }
-        .lang-btn {
-            padding: 8px 12px;
-            border-radius: 8px;
-            border: 1px solid #bbbbbb;
-            font-size: 15px;
-            background: #ffffff;
-            cursor: pointer;
-            position:relative;
-            z-index:9999;
-        }
-        .lang-dropdown {
-            position: absolute;
-            right: 0;
-            top: 110%;
-            background: #ffffff;
-            border: 1px solid #bbbbbb;
-            border-radius: 8px;
-            margin-top: 6px;
-            display: none;
-            z-index: 99999;
-            min-width: 140px;
-            overflow: hidden;
-        }
-        .lang-option {
-            padding: 8px 12px;
-            cursor: pointer;
-            text-align: left;
-        }
-        .lang-option:hover {
-            background: #f0f0f0;
-        }
         .logo {
             font-size: 56px;
             margin-bottom: 8px;
@@ -224,35 +186,28 @@
 </head>
 <body>
     <div class="container" id="utamaContainer">
-        <div class="floating-lang-wrap">
-            <button class="lang-btn" id="langToggle">🌐 Bahasa</button>
-            <div class="lang-dropdown" id="langMenu">
-                <div class="lang-option" data-lang="id">🇮🇩 Indonesia</div>
-                <div class="lang-option" data-lang="en">🇬🇧 English</div>
-            </div>
-        </div>
         <div class="logo">🔑</div>
-        <h2 id="judul">Dapatkan Key Akses</h2>
-        <p class="subtitle" id="subjudul">Buat dan kelola key akses dengan mudah</p>
+        <h2>Dapatkan Key Akses</h2>
+        <p class="subtitle">Buat dan kelola key akses dengan mudah</p>
         
         <div class="info-box" id="infoBox">
-            <p id="info1">⏰ <strong>Durasi:</strong> 3 Jam per key</p>
-            <p id="info2">📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
-            <p id="info3">🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
-            <p id="info4">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
-            <p id="info5">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
+            <p>⏰ <strong>Durasi:</strong> 3 Jam per key</p>
+            <p>📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
+            <p>🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
+            <p>🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
+            <p>📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
         </div>
         
         <button id="btnGetKey" class="btn">✅ Dapatkan Key Sekarang</button>
         
         <div id="hasilBox" class="hasil">
-            <div class="key-label" id="labelHasil">✅ Key Kamu Berhasil Dibuat:</div>
+            <div class="key-label">✅ Key Kamu Berhasil Dibuat:</div>
             <div id="keyDisplay" class="key-value"></div>
             <button class="copy-btn" id="btnSalin">📋 Salin Key ke Clipboard</button>
             
             <div class="divider"></div>
             
-            <div class="expire-info" id="infoHasil">
+            <div class="expire-info">
                 ⏰ Durasi Berlaku: <strong>3 Jam</strong><br>
                 📱 Maksimal: <strong>1 Perangkat</strong> per key<br>
                 📅 Waktu Dibuat: <strong id="waktuBuat">—</strong><br>
@@ -267,76 +222,6 @@
     </div>
 
     <script>
-    const terjemahan = {
-        id: {
-            judul: "Dapatkan Key Akses",
-            subjudul: "Buat dan kelola key akses dengan mudah",
-            info1: "⏰ <strong>Durasi:</strong> 3 Jam per key",
-            info2: "📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key",
-            info3: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
-            info4: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
-            info5: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
-            btnDapatkan: "✅ Dapatkan Key Sekarang",
-            btnMemproses: "⏳ Memproses...",
-            labelHasil: "✅ Key Kamu Berhasil Dibuat:",
-            btnSalin: "📋 Salin Key ke Clipboard",
-            infoHasil: "⏰ Durasi Berlaku: <strong>3 Jam</strong><br>📱 Maksimal: <strong>1 Perangkat</strong> per key<br>📅 Waktu Dibuat: <strong id=\"waktuBuat\">—</strong><br>🔑 ID Key: <strong id=\"idKey\">—</strong><br>⚠️ Key berlaku sejak pertama kali digunakan",
-            alertSukses: "✅ Key berhasil disalin!\n\n🔑 Key: {key}\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.",
-            alertGagalSalin: "Gagal menyalin, silakan salin manual: ",
-            alertError: "❌ Error: ",
-            alertBelumKlikBuka: "❌ Kamu harus mengklik tombol \"Buka\" di halaman menu login terlebih dahulu untuk bisa mendapatkan key!"
-        },
-        en: {
-            judul: "Get Access Key",
-            subjudul: "Create and manage access keys easily",
-            info1: "⏰ <strong>Duration:</strong> 3 Hours per key",
-            info2: "📱 <strong>Device Limit:</strong> 1 Device / Key",
-            info3: "🔒 <strong>Status:</strong> Secure & encrypted key",
-            info4: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
-            info5: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
-            btnDapatkan: "✅ Get Key Now",
-            btnMemproses: "⏳ Processing...",
-            labelHasil: "✅ Your Key has been created:",
-            btnSalin: "📋 Copy Key to Clipboard",
-            infoHasil: "⏰ Valid Duration: <strong>3 Hours</strong><br>📱 Max: <strong>1 Device</strong> per key<br>📅 Created At: <strong id=\"waktuBuat\">—</strong><br>🔑 Key ID: <strong id=\"idKey\">—</strong><br>⚠️ Key becomes active on first use",
-            alertSukses: "✅ Key copied successfully!\n\n🔑 Key: {key}\n⏰ Duration: 3 Hours\n📱 Max 1 Device\n\nUse it soon, the key activates on first use.",
-            alertGagalSalin: "Failed to copy, please copy manually: ",
-            alertError: "❌ Error: ",
-            alertBelumKlikBuka: "❌ You must click the \"Open\" button on the login menu page first to get the key!"
-        }
-    };
-
-    let bahasaSaatIni = "id";
-    const langToggle = document.getElementById("langToggle");
-    const langMenu = document.getElementById("langMenu");
-
-    langToggle.addEventListener("click", function(){
-        if(langMenu.style.display === "block"){
-            langMenu.style.display = "none";
-        }else{
-            langMenu.style.display = "block";
-        }
-    });
-
-    document.querySelectorAll(".lang-option").forEach(el => {
-        el.addEventListener("click", function(){
-            bahasaSaatIni = this.getAttribute("data-lang");
-            const t = terjemahan[bahasaSaatIni];
-            document.getElementById("judul").innerText = t.judul;
-            document.getElementById("subjudul").innerText = t.subjudul;
-            document.getElementById("info1").innerHTML = t.info1;
-            document.getElementById("info2").innerHTML = t.info2;
-            document.getElementById("info3").innerHTML = t.info3;
-            document.getElementById("info4").innerHTML = t.info4;
-            document.getElementById("info5").innerHTML = t.info5;
-            document.getElementById("btnGetKey").innerText = t.btnDapatkan;
-            document.getElementById("labelHasil").innerText = t.labelHasil;
-            document.getElementById("btnSalin").innerText = t.btnSalin;
-            document.getElementById("infoHasil").innerHTML = t.infoHasil;
-            langMenu.style.display = "none";
-        });
-    });
-
     const firebaseConfig = {
         apiKey: "AIzaSyDJ7vrrXLGMZpUv6Gjo6mkeYz0u0X9bNZc",
         databaseURL: "https://awawagetkey-default-rtdb.asia-southeast1.firebasedatabase.app/",
@@ -363,16 +248,15 @@
     const MAX_DEVICES = 1;
 
     document.getElementById('btnGetKey').addEventListener('click', function() {
-        const t = terjemahan[bahasaSaatIni];
         const sudahKlikBuka = localStorage.getItem("sudahKlikBukaMenuLogin");
         if (!sudahKlikBuka) {
-            alert(t.alertBelumKlikBuka);
+            alert("❌ Kamu harus mengklik tombol \"Buka\" di halaman menu login terlebih dahulu untuk bisa mendapatkan key!");
             return;
         }
 
         const btn = document.getElementById('btnGetKey');
         btn.disabled = true;
-        btn.textContent = t.btnMemproses;
+        btn.textContent = "⏳ Memproses...";
 
         const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
         const waktuSekarang = firebase.database.ServerValue.TIMESTAMP;
@@ -398,12 +282,12 @@
             document.getElementById('keyDisplay').textContent = key;
             document.getElementById('waktuBuat').textContent = waktuLocal;
             document.getElementById('idKey').textContent = key;
-            document.getElementById.getElementById('hasilBox').classList.add('tampil');
+            document.getElementById('hasilBox').classList.add('tampil');
             btn.style.display = 'none';
             localStorage.removeItem("sudahKlikBukaMenuLogin");
         }).catch(err => {
-            alert(t.alertError + err.message);
-            btn.textContent = t.btnDapatkan;
+            alert("❌ Error: " + err.message);
+            btn.textContent = "✅ Dapatkan Key Sekarang";
             btn.disabled = false;
         });
     });
@@ -411,10 +295,9 @@
     document.getElementById('btnSalin').addEventListener('click', function() {
         const keyText = document.getElementById('keyDisplay').textContent;
         navigator.clipboard.writeText(keyText).then(() => {
-            alert(terjemahan[bahasaSaatIni].alertSukses.replace("{key}", keyText));
+            alert("✅ Key berhasil disalin!\n\n🔑 Key: " + keyText + "\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.");
         }).catch(() => {
-            alert(terjemahan[bahasaSaatIni].alertGagalSalin + keyText);
+            alert("Gagal menyalin, silakan salin manual: " + keyText);
         });
     });
     </script>
-
