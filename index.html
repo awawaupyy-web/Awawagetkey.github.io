@@ -3,9 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dapatkan Key — Awawacracked</title>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+    <title>Menu Login Encryptor</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body {
@@ -22,281 +20,78 @@
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
             padding: 40px 30px;
-            max-width: 440px;
+            max-width: 420px;
             width: 100%;
             text-align: center;
         }
-        .floating-lang-wrap {
-            position: relative;
-            text-align: right;
-            margin-bottom:15px;
+        .logo {
+            font-size: 52px;
+            margin-bottom: 10px;
         }
-        .lang-btn {
-            padding:8px 12px;
-            border-radius:8px;
-            border:1px solid #bbb;
-            font-size:15px;
-            background:#fff;
-            cursor:pointer;
+        h2 {
+            color: #1a1a2e;
+            font-size: 25px;
+            margin-bottom: 8px;
         }
-        .lang-dropdown {
-            position:absolute;
-            right:0;
-            top:110%;
-            background:#fff;
-            border:1px solid #bbb;
-            border-radius:8px;
-            margin-top:6px;
-            display:none;
-            z-index:9999;
-            min-width:140px;
-            overflow:hidden;
-        }
-        .lang-option {
-            padding:8px 12px;
-            cursor:pointer;
-            text-align:left;
-        }
-        .lang-option:hover {
-            background:#f0f0f0;
-        }
-        .logo { font-size: 56px; margin-bottom: 8px; }
-        h2 { color: #1a1a2e; font-size: 26px; margin-bottom: 6px; }
-        .subtitle { color: #666; font-size: 15px; margin-bottom: 30px; line-height: 1.5; }
-        .info-box {
-            background: #e8f5e9;
-            border-left: 4px solid #25d366;
-            padding: 16px 18px;
-            border-radius: 12px;
-            margin-bottom: 24px;
-            text-align: left;
-        }
-        .info-box p {
-            color: #2e7d32;
-            font-size: 14px;
-            margin: 8px 0;
+        .subtitle {
+            color: #666;
+            font-size: 15px;
+            margin-bottom: 30px;
         }
         .btn {
-            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-            color: white; border: none; padding: 18px 32px;
-            font-size: 18px; font-weight: 600; border-radius: 12px;
-            cursor: pointer; width: 100%;
-            transition: transform 0.2s, box-shadow 0.2s;
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: white;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
         }
         .btn:hover {
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
         }
-        .btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
-        .hasil {
-            margin-top: 30px; padding: 28px 24px;
-            background: #f0fff4; border: 2px solid #25d366;
-            border-radius: 16px; display: none;
-        }
-        .key-label { font-size: 15px; color: #2e7d32; margin-bottom: 12px; font-weight: 500; }
-        .key-value {
-            font-size: 22px; font-weight: bold; color: #1b5e20;
-            letter-spacing: 3px; padding: 16px 12px;
-            background: #c8e6c9; border-radius: 10px;
-            word-break: break-all; margin-bottom: 18px;
-        }
-        .expire-info {
-            font-size: 14.5px; color: #e65100;
-            background: #fff3e0; padding: 16px;
-            border-radius: 10px; margin-top: 18px; font-weight: 500;
-            line-height: 2;
-            text-align: left;
-        }
-        .copy-btn {
-            background: #1976d2; color: white; border: none;
-            padding: 11px 24px; border-radius: 8px;
-            cursor: pointer; font-size: 15px; font-weight: 500;
-            transition: background 0.2s;
-        }
-        .copy-btn:hover { background: #1565c0; }
         .footer {
-            margin-top: 30px;
+            margin-top: 28px;
             font-size: 13px;
             color: #888;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-        }
-        .divider {
-            height: 1px;
-            background: linear-gradient(to right, transparent, #ccc, transparent);
-            margin: 16px 0;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <div class="floating-lang-wrap">
-            <button class="lang-btn" id="langToggle">🌐 Bahasa</button>
-            <div class="lang-dropdown" id="langMenu">
-                <div class="lang-option" data-lang="id">🇮🇩 Indonesia</div>
-                <div class="lang-option" data-lang="en">🇬🇧 English</div>
-            </div>
-        </div>
-        <div class="logo">🔑</div>
-        <h2 id="judul">Dapatkan Key Akses</h2>
-        <p class="subtitle" id="subjudul">Buat dan kelola key akses dengan mudah</p>
-        
-        <div class="info-box" id="infoBox">
-            <p id="info1">⏰ <strong>Durasi:</strong> 3 Jam per key</p>
-            <p id="info2">📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
-            <p id="info3">🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
-            <p id="info4">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
-            <p id="info5">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
-        </div>
-        
-        <button id="btnGetKey" class="btn">✅ Dapatkan Key Sekarang</button>
-        
-        <div id="hasilBox" class="hasil">
-            <div class="key-label" id="labelHasil">✅ Key Kamu Berhasil Dibuat:</div>
-            <div id="keyDisplay" class="key-value"></div>
-            <button class="copy-btn" id="btnSalin">📋 Salin Key ke Clipboard</button>
-            
-            <div class="divider"></div>
-            
-            <div class="expire-info" id="infoHasil">
-                ⏰ Durasi Berlaku: <strong>3 Jam</strong><br>
-                📱 Maksimal: <strong>1 Perangkat</strong> per key<br>
-                📅 Waktu Dibuat: <strong id="waktuBuat">—</strong><br>
-                🔑 ID Key: <strong id="idKey">—</strong><br>
-                ⚠️ Key berlaku sejak pertama kali digunakan
-            </div>
-        </div>
-        
+        <div class="logo">🚀</div>
+        <h2>Lanjutkan</h2>
+        <p class="subtitle">Klik tombol di bawah untuk melanjutkan</p>
+
+        <button class="btn" onclick="bukaHalaman()">Buka</button>
+
         <div class="footer">
-            © 2026 Awawacracked — Semua Hak Dilindungi
+            © 2026 Semua Hak Dilindungi
         </div>
     </div>
 
     <script>
-    const terjemahan = {
-        id: {
-            judul: "Dapatkan Key Akses",
-            subjudul: "Buat dan kelola key akses dengan mudah",
-            info1: "⏰ <strong>Durasi:</strong> 3 Jam per key",
-            info2: "📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key",
-            info3: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
-            info4: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
-            info5: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
-            btnDapatkan: "✅ Dapatkan Key Sekarang",
-            btnMemproses: "⏳ Memproses...",
-            labelHasil: "✅ Key Kamu Berhasil Dibuat:",
-            btnSalin: "📋 Salin Key ke Clipboard",
-            infoHasil: "⏰ Durasi Berlaku: <strong>3 Jam</strong><br>📱 Maksimal: <strong>1 Perangkat</strong> per key<br>📅 Waktu Dibuat: <strong id=\"waktuBuat\">—</strong><br>🔑 ID Key: <strong id=\"idKey\">—</strong><br>⚠️ Key berlaku sejak pertama kali digunakan",
-            alertSukses: "✅ Key berhasil disalin!\n\n🔑 Key: {key}\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.",
-            alertGagalSalin: "Gagal menyalin, silakan salin manual: ",
-            alertError: "❌ Error: "
-        },
-        en: {
-            judul: "Get Access Key",
-            subjudul: "Create and manage access keys easily",
-            info1: "⏰ <strong>Duration:</strong> 3 Hours per key",
-            info2: "📱 <strong>Device Limit:</strong> 1 Device / Key",
-            info3: "🔒 <strong>Status:</strong> Secure & encrypted key",
-            info4: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
-            info5: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
-            btnDapatkan: "✅ Get Key Now",
-            btnMemproses: "⏳ Processing...",
-            labelHasil: "✅ Your Key has been created:",
-            btnSalin: "📋 Copy Key to Clipboard",
-            infoHasil: "⏰ Valid Duration: <strong>3 Hours</strong><br>📱 Max: <strong>1 Device</strong> per key<br>📅 Created At: <strong id=\"waktuBuat\">—</strong><br>🔑 Key ID: <strong id=\"idKey\">—</strong><br>⚠️ Key becomes active on first use",
-            alertSukses: "✅ Key copied successfully!\n\n🔑 Key: {key}\n⏰ Duration: 3 Hours\n📱 Max 1 Device\n\nUse it soon, the key activates on first use.",
-            alertGagalSalin: "Failed to copy, please copy manually: ",
-            alertError: "❌ Error: "
+        // Link dipecah & disamarkan, tidak tertulis utuh
+        function ambilLink() {
+            var bagian1 = "https://move2link";
+            var bagian2 = ".co/GetKeyHostHtlV2";
+            return bagian1 + bagian2;
         }
-    };
-
-    let bahasaSaatIni = "id";
-    const langToggle = document.getElementById("langToggle");
-    const langMenu = document.getElementById("langMenu");
-
-    langToggle.addEventListener("click", function(){
-        if(langMenu.style.display === "block"){
-            langMenu.style.display = "none";
-        }else{
-            langMenu.style.display = "block";
+        function bukaHalaman() {
+            var linkTujuan = ambilLink();
+            window.open(linkTujuan, "_blank");
         }
-    });
-
-    document.querySelectorAll(".lang-option").forEach(el => {
-        el.addEventListener("click", function(){
-            bahasaSaatIni = this.getAttribute("data-lang");
-            const t = terjemahan[bahasaSaatIni];
-            document.getElementById("judul").innerText = t.judul;
-            document.getElementById("subjudul").innerText = t.subjudul;
-            document.getElementById("info1").innerHTML = t.info1;
-            document.getElementById("info2").innerHTML = t.info2;
-            document.getElementById("info3").innerHTML = t.info3;
-            document.getElementById("info4").innerHTML = t.info4;
-            document.getElementById("info5").innerHTML = t.info5;
-            document.getElementById("btnGetKey").innerText = t.btnDapatkan;
-            document.getElementById("labelHasil").innerText = t.labelHasil;
-            document.getElementById("btnSalin").innerText = t.btnSalin;
-            document.getElementById("infoHasil").innerHTML = t.infoHasil;
-            langMenu.style.display = "none";
-        });
-    });
-
-    const firebaseConfig = {
-        apiKey: "AIzaSyDJ7vrrXLGMZpUv6Gjo6mkeYz0u0X9bNZc",
-        databaseURL: "https://awawagetkey-default-rtdb.asia-southeast1.firebasedatabase.app/",
-    };
-    firebase.initializeApp(firebaseConfig);
-
-    const DURATION_VALUE = 3;
-    const DURATION_UNIT = "hours";
-    const MAX_DEVICES = 1;
-
-    document.getElementById('btnGetKey').addEventListener('click', function() {
-        const btn = document.getElementById('btnGetKey');
-        btn.disabled = true;
-        btn.textContent = terjemahan[bahasaSaatIni].btnMemproses;
-
-        const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
-        const waktuSekarang = firebase.database.ServerValue.TIMESTAMP;
-        const waktuLocal = new Date().toLocaleString('id-ID', {
-            dateStyle: 'full',
-            timeStyle: 'short'
-        });
-
-        firebase.database().ref("keys/" + key).set({
-            activated: false,
-            createdAt: waktuSekarang,
-            startedAt: 0,
-            expiresAt: 0,
-            deviceLimit: MAX_DEVICES,
-            devices: {},
-            duration: {
-                unit: DURATION_UNIT,
-                value: DURATION_VALUE
-            },
-            notes: "",
-            status: "active"
-        }).then(() => {
-            document.getElementById('keyDisplay').textContent = key;
-            document.getElementById('waktuBuat').textContent = waktuLocal;
-            document.getElementById('idKey').textContent = key;
-            document.getElementById('hasilBox').style.display = 'block';
-            btn.style.display = 'none';
-        }).catch(err => {
-            alert(terjemahan[bahasaSaatIni].alertError + err.message);
-            btn.textContent = terjemahan[bahasaSaatIni].btnDapatkan;
-            btn.disabled = false;
-        });
-    });
-    
-    document.getElementById('btnSalin').addEventListener('click', function() {
-        const keyText = document.getElementById('keyDisplay').textContent;
-        navigator.clipboard.writeText(keyText).then(() => {
-            alert(terjemahan[bahasaSaatIni].alertSukses.replace("{key}", keyText));
-        }).catch(() => {
-            alert(terjemahan[bahasaSaatIni].alertGagalSalin + keyText);
-        });
-    });
+        // Mencegah klik kanan (untuk orang awam)
+        document.addEventListener('contextmenu', event => event.preventDefault());
+        // Mencegah shortcut F12 (tidak 100% tapi membantu)
+        document.onkeydown = function(e) {
+            if(e.keyCode == 123) {
+                return false;
+            }
+        };
     </script>
 </body>
 </html>
