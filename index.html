@@ -221,7 +221,7 @@
     </style>
 </head>
 <body>
-    <div class="container">
+    <div class="container" id="utamaContainer">
         <div class="floating-lang-wrap">
             <button class="lang-btn" id="langToggle">🌐 Bahasa</button>
             <div class="lang-dropdown" id="langMenu">
@@ -339,10 +339,27 @@
     };
     firebase.initializeApp(firebaseConfig);
 
+    // === REAL TIME BACA PENGATURAN DARI FIREBASE (TERHUBUNG DENGAN MENU LOGIN) ===
+    const database = firebase.database();
+    const refPengaturan = database.ref("pengaturan_umum");
+    refPengaturan.on("value", function(snapshot) {
+        const data = snapshot.val();
+        if(data !== null) {
+            if(data.bentukSudut) {
+                document.getElementById("utamaContainer").style.borderRadius = data.bentukSudut;
+            }
+            if(data.jenisFont) {
+                document.body.style.fontFamily = data.jenisFont;
+                document.getElementById("utamaContainer").style.fontFamily = data.jenisFont;
+            }
+        }
+    });
+
     const DURATION_VALUE = 3;
     const DURATION_UNIT = "hours";
     const MAX_DEVICES = 1;
 
+    // ========== FUNGSI CLICK TIDAK DIUBAH SAMA SEKALI ==========
     document.getElementById('btnGetKey').addEventListener('click', function() {
         const btn = document.getElementById('btnGetKey');
         btn.disabled = true;
@@ -378,7 +395,7 @@
         }).catch(err => {
             alert(terjemahan[bahasaSaatIni].alertError + err.message);
             btn.textContent = terjemahan[bahasaSaatIni].btnDapatkan;
-            btn.disabled = false;
+            btn.disabled =false;
         });
     });
     
@@ -391,5 +408,4 @@
         });
     });
     </script>
-</body>
-</html>
+
