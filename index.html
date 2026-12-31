@@ -69,6 +69,20 @@
             font-size: 14px;
             margin: 8px 0;
         }
+        .alert-box {
+            background: #fff3e0;
+            border-left: 4px solid #f57c00;
+            padding: 18px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: left;
+            animation: itemMasuk 0.5s ease 0.6s both;
+        }
+        .alert-box p {
+            color: #e65100;
+            font-size: 15px;
+            margin: 8px 0;
+        }
         .btn {
             background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
             color: #ffffff;
@@ -187,36 +201,41 @@
 <body>
     <div class="container" id="utamaContainer">
         <div class="logo">🔑</div>
-        <h2>Dapatkan Key Akses</h2>
-        <p class="subtitle">Buat dan kelola key akses dengan mudah</p>
+        <h2 id="judulHalaman">Dapatkan Key Akses</h2>
+        <p class="subtitle" id="subjudulHalaman">Buat dan kelola key akses dengan mudah</p>
         
-        <div class="info-box" id="infoBox">
-            <p>⏰ <strong>Durasi:</strong> 3 Jam per key</p>
-            <p>📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
-            <p>🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
-            <p>🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
-            <p>📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
+        <div id="kotakInfoNormal" class="info-box">
+            <p id="teksDurasi">⏰ <strong>Durasi:</strong> 3 Jam per key</p>
+            <p id="teksPerangkat">📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
+            <p id="teksAman">🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
+            <p id="teksFormat">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
+            <p id="teksSimpan">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
+        </div>
+
+        <div id="kotakPeringatan" class="alert-box" style="display:none;">
+            <p id="teksPeringatan"><strong>⚠️ Akses Tidak Sah Terdeteksi</strong></p>
+            <p id="teksPeringatan2">Halaman ini hanya dapat diakses melalui tautan resmi dari halaman utama. Silakan kembali dan gunakan link asli untuk melanjutkan proses pengambilan key.</p>
         </div>
         
         <button id="btnGetKey" class="btn" disabled>✅ Dapatkan Key Sekarang</button>
         
         <div id="hasilBox" class="hasil">
-            <div class="key-label">✅ Key Kamu Berhasil Dibuat:</div>
+            <div class="key-label" id="teksKeyBerhasil">✅ Key Kamu Berhasil Dibuat:</div>
             <div id="keyDisplay" class="key-value"></div>
             <button class="copy-btn" id="btnSalin">📋 Salin Key ke Clipboard</button>
             
             <div class="divider"></div>
             
             <div class="expire-info">
-                ⏰ Durasi Berlaku: <strong>3 Jam</strong><br>
-                📱 Maksimal: <strong>1 Perangkat</strong> per key<br>
-                📅 Waktu Dibuat: <strong id="waktuBuat">—</strong><br>
-                🔑 ID Key: <strong id="idKey">—</strong><br>
-                ⚠️ Key berlaku sejak pertama kali digunakan
+                <span id="teksDurasiHasil">⏰ Durasi Berlaku: <strong>3 Jam</strong></span><br>
+                <span id="teksMaksPerangkat">📱 Maksimal: <strong>1 Perangkat</strong> per key</span><br>
+                <span id="teksWaktuDibuat">📅 Waktu Dibuat: <strong id="waktuBuat">—</strong></span><br>
+                <span id="teksIDKey">🔑 ID Key: <strong id="idKey">—</strong></span><br>
+                <span id="teksBerlaku">⚠️ Key berlaku sejak pertama kali digunakan</span>
             </div>
         </div>
         
-        <div class="footer">
+        <div class="footer" id="teksFooter">
             © 2026 Awawacracked — Semua Hak Dilindungi
         </div>
     </div>
@@ -243,6 +262,75 @@
         }
     });
 
+    // === TERJEMAHAN ===
+    const terjemahan = {
+        id: {
+            judulHalaman: "Dapatkan Key Akses",
+            subjudulHalaman: "Buat dan kelola key akses dengan mudah",
+            teksDurasi: "⏰ <strong>Durasi:</strong> 3 Jam per key",
+            teksPerangkat: "📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key",
+            teksAman: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
+            teksFormat: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
+            teksSimpan: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
+            teksPeringatan: "<strong>⚠️ Akses Tidak Sah Terdeteksi</strong>",
+            teksPeringatan2: "Halaman ini hanya dapat diakses melalui tautan resmi dari halaman utama. Silakan kembali dan gunakan link asli untuk melanjutkan proses pengambilan key.",
+            btnGetKey: "✅ Dapatkan Key Sekarang",
+            teksKeyBerhasil: "✅ Key Kamu Berhasil Dibuat:",
+            btnSalin: "📋 Salin Key ke Clipboard",
+            teksDurasiHasil: "⏰ Durasi Berlaku: <strong>3 Jam</strong>",
+            teksMaksPerangkat: "📱 Maksimal: <strong>1 Perangkat</strong> per key",
+            teksWaktuDibuat: "📅 Waktu Dibuat: <strong id=\"waktuBuat\">—</strong>",
+            teksIDKey: "🔑 ID Key: <strong id=\"idKey\">—</strong>",
+            teksBerlaku: "⚠️ Key berlaku sejak pertama kali digunakan",
+            teksFooter: "© 2026 Awawacracked — Semua Hak Dilindungi"
+        },
+        en: {
+            judulHalaman: "Get Access Key",
+            subjudulHalaman: "Create and manage access keys easily",
+            teksDurasi: "⏰ <strong>Duration:</strong> 3 Hours per key",
+            teksPerangkat: "📱 <strong>Device Limit:</strong> 1 Device / Key",
+            teksAman: "🔒 <strong>Status:</strong> Secure & encrypted key",
+            teksFormat: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
+            teksSimpan: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
+            teksPeringatan: "<strong>⚠️ Unauthorized Access Detected</strong>",
+            teksPeringatan2: "This page can only be accessed via the official link from the main page. Please go back and use the original link to continue the key retrieval process.",
+            btnGetKey: "✅ Get Key Now",
+            teksKeyBerhasil: "✅ Your Key Has Been Successfully Generated:",
+            btnSalin: "📋 Copy Key to Clipboard",
+            teksDurasiHasil: "⏰ Valid Duration: <strong>3 Hours</strong>",
+            teksMaksPerangkat: "📱 Maximum: <strong>1 Device</strong> per key",
+            teksWaktuDibuat: "📅 Created At: <strong id=\"waktuBuat\">—</strong>",
+            teksIDKey: "🔑 Key ID: <strong id=\"idKey\">—</strong>",
+            teksBerlaku: "⚠️ The key will be valid from its first use",
+            teksFooter: "© 2026 Awawacracked — All Rights Reserved"
+        }
+    };
+
+    // === BACA BAHASA DARI LOCALSTORAGE (YANG DISIMPAN OLEH MENU LOGIN) ===
+    let bahasaSaatIni = localStorage.getItem("bahasaDipilih") || "id";
+    function terapkanBahasa(){
+        const t = terjemahan[bahasaSaatIni];
+        document.getElementById("judulHalaman").innerText = t.judulHalaman;
+        document.getElementById("subjudulHalaman").innerText = t.subjudulHalaman;
+        document.getElementById("teksDurasi").innerHTML = t.teksDurasi;
+        document.getElementById("teksPerangkat").innerHTML = t.teksPerangkat;
+        document.getElementById("teksAman").innerHTML = t.teksAman;
+        document.getElementById("teksFormat").innerHTML = t.teksFormat;
+        document.getElementById("teksSimpan").innerHTML = t.teksSimpan;
+        document.getElementById("teksPeringatan").innerHTML = t.teksPeringatan;
+        document.getElementById("teksPeringatan2").innerText = t.teksPeringatan2;
+        document.getElementById("btnGetKey").innerText = t.btnGetKey;
+        document.getElementById("teksKeyBerhasil").innerText = t.teksKeyBerhasil;
+        document.getElementById("btnSalin").innerText = t.btnSalin;
+        document.getElementById("teksDurasiHasil").innerHTML = t.teksDurasiHasil;
+        document.getElementById("teksMaksPerangkat").innerHTML = t.teksMaksPerangkat;
+        document.getElementById("teksWaktuDibuat").innerHTML = t.teksWaktuDibuat;
+        document.getElementById("teksIDKey").innerHTML = t.teksIDKey;
+        document.getElementById("teksBerlaku").innerHTML = t.teksBerlaku;
+        document.getElementById("teksFooter").innerText = t.teksFooter;
+    }
+    terapkanBahasa();
+
     const DURATION_VALUE = 3;
     const DURATION_UNIT = "hours";
     const MAX_DEVICES = 1;
@@ -255,13 +343,19 @@
     }
     
     const tombolGetKey = document.getElementById('btnGetKey');
+    const kotakInfoNormal = document.getElementById('kotakInfoNormal');
+    const kotakPeringatan = document.getElementById('kotakPeringatan');
     
     // BACA LANGSUNG DARI FIREBASE
     database.ref("device_click_buka/" + deviceId).on("value", function(snapshot) {
         if(snapshot.exists()){
             tombolGetKey.disabled = false;
+            kotakInfoNormal.style.display = "block";
+            kotakPeringatan.style.display = "none";
         }else{
             tombolGetKey.disabled = true;
+            kotakInfoNormal.style.display = "none";
+            kotakPeringatan.style.display = "block";
         }
     });
 
@@ -297,12 +391,11 @@
             document.getElementById('hasilBox').classList.add('tampil');
             btn.style.display = 'none';
             
-            // HAPUS CATATAN "SUDAH KLIK BUKA" DI FIREBASE, JADI HARUS KLIK BUKA LAGI UNTUK DAPAT KEY BARU
             database.ref("device_click_buka/" + deviceId).remove();
             
         }).catch(err => {
             alert("❌ Error: " + err.message);
-            btn.textContent = "✅ Dapatkan Key Sekarang";
+            btn.textContent = terjemahan[bahasaSaatIni].btnGetKey;
             btn.disabled = false;
         });
     });
@@ -310,11 +403,20 @@
     document.getElementById('btnSalin').addEventListener('click', function() {
         const keyText = document.getElementById('keyDisplay').textContent;
         navigator.clipboard.writeText(keyText).then(() => {
-            alert("✅ Key berhasil disalin!\n\n🔑 Key: " + keyText + "\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.");
+            if(bahasaSaatIni === "id"){
+                alert("✅ Key berhasil disalin!\n\n🔑 Key: " + keyText + "\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.");
+            }else{
+                alert("✅ Key copied successfully!\n\n🔑 Key: " + keyText + "\n⏰ Duration: 3 Hours\n📱 Maximum 1 Device\n\nUse immediately, the key will become active on its first use.");
+            }
         }).catch(() => {
-            alert("Gagal menyalin, silakan salin manual: " + keyText);
+            if(bahasaSaatIni === "id"){
+                alert("Gagal menyalin, silakan salin manual: " + keyText);
+            }else{
+                alert("Copy failed, please copy manually: " + keyText);
+            }
         });
     });
     </script>
 </body>
 </html>
+
