@@ -255,10 +255,6 @@
             if(data.bentukSudut) {
                 document.getElementById("utamaContainer").style.borderRadius = data.bentukSudut;
             }
-            if(data.jenisFont) {
-                document.body.style.fontFamily = data.jenisFont;
-                document.getElementById("utamaContainer").style.fontFamily = data.jenisFont;
-            }
         }
     });
 
@@ -306,7 +302,7 @@
         }
     };
 
-    // === BACA BAHASA DARI LOCALSTORAGE (YANG DISIMPAN OLEH MENU LOGIN) ===
+    // ✅ BACA BAHASA DARI LOCALSTORAGE (SAMA DENGAN HALAMAN LOGIN)
     let bahasaSaatIni = localStorage.getItem("bahasaDipilih") || "id";
     function terapkanBahasa(){
         const t = terjemahan[bahasaSaatIni];
@@ -335,7 +331,6 @@
     const DURATION_UNIT = "hours";
     const MAX_DEVICES = 1;
     
-    // BUAT ID PERANGKAT UNIK (SAMA DENGAN YANG ADA DI MENU LOGIN)
     let deviceId = localStorage.getItem("uniqueDeviceId");
     if (!deviceId) {
         deviceId = "DEVICE-" + Math.random().toString(36).substring(2, 15).toUpperCase();
@@ -346,7 +341,6 @@
     const kotakInfoNormal = document.getElementById('kotakInfoNormal');
     const kotakPeringatan = document.getElementById('kotakPeringatan');
     
-    // BACA LANGSUNG DARI FIREBASE
     database.ref("device_click_buka/" + deviceId).on("value", function(snapshot) {
         if(snapshot.exists()){
             tombolGetKey.disabled = false;
@@ -368,6 +362,7 @@
         const waktuSekarang = firebase.database.ServerValue.TIMESTAMP;
         const waktuLocal = new Date().toLocaleString('id-ID', {
             dateStyle: 'full',
+            timeStyle: 'full',
             timeStyle: 'short'
         });
 
