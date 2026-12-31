@@ -18,51 +18,79 @@
             padding: 20px;
         }
         .container {
-            background: #fff;
+            background: #ffffff;
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
             padding: 40px 30px;
             max-width: 440px;
             width: 100%;
             text-align: center;
+            /* ANIMASI MASUK KONTAINER */
+            animation: containerMasuk 0.7s ease;
+        }
+        @keyframes containerMasuk {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
         .floating-lang-wrap {
             position: relative;
             text-align: right;
-            margin-bottom:15px;
+            margin-bottom: 15px;
+            animation: itemMasuk 0.5s ease 0.2s both;
         }
         .lang-btn {
-            padding:8px 12px;
-            border-radius:8px;
-            border:1px solid #bbb;
-            font-size:15px;
-            background:#fff;
-            cursor:pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #bbbbbb;
+            font-size: 15px;
+            background: #ffffff;
+            cursor: pointer;
         }
         .lang-dropdown {
-            position:absolute;
-            right:0;
-            top:110%;
-            background:#fff;
-            border:1px solid #bbb;
-            border-radius:8px;
-            margin-top:6px;
-            display:none;
-            z-index:9999;
-            min-width:140px;
-            overflow:hidden;
+            position: absolute;
+            right: 0;
+            top: 110%;
+            background: #ffffff;
+            border: 1px solid #bbbbbb;
+            border-radius: 8px;
+            margin-top: 6px;
+            display: none;
+            z-index: 9999;
+            min-width: 140px;
+            overflow: hidden;
         }
         .lang-option {
-            padding:8px 12px;
-            cursor:pointer;
-            text-align:left;
+            padding: 8px 12px;
+            cursor: pointer;
+            text-align: left;
         }
         .lang-option:hover {
-            background:#f0f0f0;
+            background: #f0f0f0;
         }
-        .logo { font-size: 56px; margin-bottom: 8px; }
-        h2 { color: #1a1a2e; font-size: 26px; margin-bottom: 6px; }
-        .subtitle { color: #666; font-size: 15px; margin-bottom: 30px; line-height: 1.5; }
+        .logo {
+            font-size: 56px;
+            margin-bottom: 8px;
+            animation: itemMasuk 0.5s ease 0.3s both;
+        }
+        h2 {
+            color: #1a1a2e;
+            font-size: 26px;
+            margin-bottom: 6px;
+            animation: itemMasuk 0.5s ease 0.4s both;
+        }
+        .subtitle {
+            color: #666666;
+            font-size: 15px;
+            margin-bottom: 30px;
+            line-height: 1.5;
+            animation: itemMasuk 0.5s ease 0.5s both;
+        }
         .info-box {
             background: #e8f5e9;
             border-left: 4px solid #25d366;
@@ -70,6 +98,7 @@
             border-radius: 12px;
             margin-bottom: 24px;
             text-align: left;
+            animation: itemMasuk 0.5s ease 0.6s both;
         }
         .info-box p {
             color: #2e7d32;
@@ -78,53 +107,116 @@
         }
         .btn {
             background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
-            color: white; border: none; padding: 18px 32px;
-            font-size: 18px; font-weight: 600; border-radius: 12px;
-            cursor: pointer; width: 100%;
+            color: #ffffff;
+            border: none;
+            padding: 18px 32px;
+            font-size: 18px;
+            font-weight: 600;
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
             transition: transform 0.2s, box-shadow 0.2s;
+            animation: itemMasuk 0.5s ease 0.7s both;
         }
         .btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
         }
-        .btn:disabled { background: #ccc; cursor: not-allowed; transform: none; box-shadow: none; }
-        .hasil {
-            margin-top: 30px; padding: 28px 24px;
-            background: #f0fff4; border: 2px solid #25d366;
-            border-radius: 16px; display: none;
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
         }
-        .key-label { font-size: 15px; color: #2e7d32; margin-bottom: 12px; font-weight: 500; }
+        .hasil {
+            margin-top: 30px;
+            padding: 28px 24px;
+            background: #f0fff4;
+            border: 2px solid #25d366;
+            border-radius: 16px;
+            display: none;
+        }
+        .hasil.tampil {
+            display: block;
+            animation: popHasil 0.5s ease;
+        }
+        @keyframes popHasil {
+            0% {
+                transform: scale(0.94) translateY(16px);
+                opacity: 0;
+            }
+            55% {
+                transform: scale(1.02) translateY(-4px);
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        .key-label {
+            font-size: 15px;
+            color: #2e7d32;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
         .key-value {
-            font-size: 22px; font-weight: bold; color: #1b5e20;
-            letter-spacing: 3px; padding: 16px 12px;
-            background: #c8e6c9; border-radius: 10px;
-            word-break: break-all; margin-bottom: 18px;
+            font-size: 22px;
+            font-weight: bold;
+            color: #1b5e20;
+            letter-spacing: 3px;
+            padding: 16px 12px;
+            background: #c8e6c9;
+            border-radius: 10px;
+            word-break: break-all;
+            margin-bottom: 18px;
         }
         .expire-info {
-            font-size: 14.5px; color: #e65100;
-            background: #fff3e0; padding: 16px;
-            border-radius: 10px; margin-top: 18px; font-weight: 500;
+            font-size: 14.5px;
+            color: #e65100;
+            background: #fff3e0;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 18px;
+            font-weight: 500;
             line-height: 2;
             text-align: left;
         }
         .copy-btn {
-            background: #1976d2; color: white; border: none;
-            padding: 11px 24px; border-radius: 8px;
-            cursor: pointer; font-size: 15px; font-weight: 500;
+            background: #1976d2;
+            color: #ffffff;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
             transition: background 0.2s;
         }
-        .copy-btn:hover { background: #1565c0; }
+        .copy-btn:hover {
+            background: #1565c0;
+        }
         .footer {
             margin-top: 30px;
             font-size: 13px;
-            color: #888;
+            color: #888888;
             padding-top: 20px;
-            border-top: 1px solid #eee;
+            border-top: 1px solid #eeeeee;
+            animation: itemMasuk 0.5s ease 0.8s both;
         }
         .divider {
             height: 1px;
-            background: linear-gradient(to right, transparent, #ccc, transparent);
+            background: linear-gradient(to right, transparent, #cccccc, transparent);
             margin: 16px 0;
+        }
+        @keyframes itemMasuk {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
@@ -142,12 +234,11 @@
         <p class="subtitle" id="subjudul">Buat dan kelola key akses dengan mudah</p>
         
         <div class="info-box" id="infoBox">
-            <p id="info1">⏰ <strong>Durasi Aktif Setelah Login:</strong> 3 Jam per key</p>
-            <p id="info2">⌛ <strong>Batas Tanpa Login:</strong> Key kadaluarsa jika 30 menit tidak ada perangkat yang login</p>
-            <p id="info3">📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
-            <p id="info4">🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
-            <p id="info5">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
-            <p id="info6">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
+            <p id="info1">⏰ <strong>Durasi:</strong> 3 Jam per key</p>
+            <p id="info2">📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
+            <p id="info3">🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
+            <p id="info4">🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
+            <p id="info5">📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
         </div>
         
         <button id="btnGetKey" class="btn">✅ Dapatkan Key Sekarang</button>
@@ -160,12 +251,11 @@
             <div class="divider"></div>
             
             <div class="expire-info" id="infoHasil">
-                ⏰ Durasi Aktif Setelah Login: <strong>3 Jam</strong><br>
-                ⌛ Kadaluarsa jika <strong>30 menit</strong> tidak ada perangkat yang login<br>
+                ⏰ Durasi Berlaku: <strong>3 Jam</strong><br>
                 📱 Maksimal: <strong>1 Perangkat</strong> per key<br>
                 📅 Waktu Dibuat: <strong id="waktuBuat">—</strong><br>
                 🔑 ID Key: <strong id="idKey">—</strong><br>
-                ⚠️ Key mulai menghitung durasi 3 jam saat pertama kali perangkat login
+                ⚠️ Key berlaku sejak pertama kali digunakan
             </div>
         </div>
         
@@ -179,36 +269,34 @@
         id: {
             judul: "Dapatkan Key Akses",
             subjudul: "Buat dan kelola key akses dengan mudah",
-            info1: "⏰ <strong>Durasi Aktif Setelah Login:</strong> 3 Jam per key",
-            info2: "⌛ <strong>Batas Tanpa Login:</strong> Key kadaluarsa jika 30 menit tidak ada perangkat yang login",
-            info3: "📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key",
-            info4: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
-            info5: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
-            info6: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
+            info1: "⏰ <strong>Durasi:</strong> 3 Jam per key",
+            info2: "📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key",
+            info3: "🔒 <strong>Status:</strong> Key aman & terenkripsi",
+            info4: "🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX",
+            info5: "📤 <strong>Disimpan ke:</strong> Database Firebase Realtime",
             btnDapatkan: "✅ Dapatkan Key Sekarang",
             btnMemproses: "⏳ Memproses...",
             labelHasil: "✅ Key Kamu Berhasil Dibuat:",
             btnSalin: "📋 Salin Key ke Clipboard",
-            infoHasil: "⏰ Durasi Aktif Setelah Login: <strong>3 Jam</strong><br>⌛ Kadaluarsa jika <strong>30 menit</strong> tidak ada perangkat yang login<br>📱 Maksimal: <strong>1 Perangkat</strong> per key<br>📅 Waktu Dibuat: <strong id=\"waktuBuat\">—</strong><br>🔑 ID Key: <strong id=\"idKey\">—</strong><br>⚠️ Key mulai menghitung durasi 3 jam saat pertama kali perangkat login",
-            alertSukses: "✅ Key berhasil disalin!\n\n🔑 Key: {key}\n⏰ Durasi Aktif Setelah Login: 3 Jam\n⌛ Kadaluarsa jika 30 menit tidak ada perangkat login\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan mulai menghitung waktu saat pertama kali perangkat login.",
+            infoHasil: "⏰ Durasi Berlaku: <strong>3 Jam</strong><br>📱 Maksimal: <strong>1 Perangkat</strong> per key<br>📅 Waktu Dibuat: <strong id=\"waktuBuat\">—</strong><br>🔑 ID Key: <strong id=\"idKey\">—</strong><br>⚠️ Key berlaku sejak pertama kali digunakan",
+            alertSukses: "✅ Key berhasil disalin!\n\n🔑 Key: {key}\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.",
             alertGagalSalin: "Gagal menyalin, silakan salin manual: ",
             alertError: "❌ Error: "
         },
         en: {
             judul: "Get Access Key",
             subjudul: "Create and manage access keys easily",
-            info1: "⏰ <strong>Active Duration After Login:</strong> 3 Hours per key",
-            info2: "⌛ <strong>No Login Limit:</strong> Key expires if no device logs in for 30 minutes",
-            info3: "📱 <strong>Device Limit:</strong> 1 Device / Key",
-            info4: "🔒 <strong>Status:</strong> Secure & encrypted key",
-            info5: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
-            info6: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
+            info1: "⏰ <strong>Duration:</strong> 3 Hours per key",
+            info2: "📱 <strong>Device Limit:</strong> 1 Device / Key",
+            info3: "🔒 <strong>Status:</strong> Secure & encrypted key",
+            info4: "🔑 <strong>Key Format:</strong> AWAWA-XXXXXXXX",
+            info5: "📤 <strong>Saved to:</strong> Firebase Realtime Database",
             btnDapatkan: "✅ Get Key Now",
             btnMemproses: "⏳ Processing...",
             labelHasil: "✅ Your Key has been created:",
             btnSalin: "📋 Copy Key to Clipboard",
-            infoHasil: "⏰ Active Duration After Login: <strong>3 Hours</strong><br>⌛ Expires if <strong>30 minutes</strong> without any device login<br>📱 Max: <strong>1 Device</strong> per key<br>📅 Created At: <strong id=\"waktuBuat\">—</strong><br>🔑 Key ID: <strong id=\"idKey\">—</strong><br>⚠️ The 3‑hour timer starts when a device logs in for the first time",
-            alertSukses: "✅ Key copied successfully!\n\n🔑 Key: {key}\n⏰ Active Duration After Login: 3 Hours\n⌛ Expires if 30 minutes without device login\n📱 Max 1 Device\n\nUse it soon, the timer starts on the first device login.",
+            infoHasil: "⏰ Valid Duration: <strong>3 Hours</strong><br>📱 Max: <strong>1 Device</strong> per key<br>📅 Created At: <strong id=\"waktuBuat\">—</strong><br>🔑 Key ID: <strong id=\"idKey\">—</strong><br>⚠️ Key becomes active on first use",
+            alertSukses: "✅ Key copied successfully!\n\n🔑 Key: {key}\n⏰ Duration: 3 Hours\n📱 Max 1 Device\n\nUse it soon, the key activates on first use.",
             alertGagalSalin: "Failed to copy, please copy manually: ",
             alertError: "❌ Error: "
         }
@@ -237,7 +325,6 @@
             document.getElementById("info3").innerHTML = t.info3;
             document.getElementById("info4").innerHTML = t.info4;
             document.getElementById("info5").innerHTML = t.info5;
-            document.getElementById("info6").innerHTML = t.info6;
             document.getElementById("btnGetKey").innerText = t.btnDapatkan;
             document.getElementById("labelHasil").innerText = t.labelHasil;
             document.getElementById("btnSalin").innerText = t.btnSalin;
@@ -252,8 +339,8 @@
     };
     firebase.initializeApp(firebaseConfig);
 
-    const DURATION_AFTER_LOGIN = 3 * 60 * 60 * 1000;
-    const EXPIRE_WITHOUT_LOGIN = 30 * 60 * 1000;
+    const DURATION_VALUE = 3;
+    const DURATION_UNIT = "hours";
     const MAX_DEVICES = 1;
 
     document.getElementById('btnGetKey').addEventListener('click', function() {
@@ -271,15 +358,13 @@
         firebase.database().ref("keys/" + key).set({
             activated: false,
             createdAt: waktuSekarang,
-            firstLoginAt: 0,
-            lastLoginAt: waktuSekarang,
             startedAt: 0,
             expiresAt: 0,
             deviceLimit: MAX_DEVICES,
             devices: {},
             duration: {
-                afterLogin: DURATION_AFTER_LOGIN,
-                expireWithoutLogin: EXPIRE_WITHOUT_LOGIN
+                unit: DURATION_UNIT,
+                value: DURATION_VALUE
             },
             notes: "",
             status: "active"
@@ -287,7 +372,8 @@
             document.getElementById('keyDisplay').textContent = key;
             document.getElementById('waktuBuat').textContent = waktuLocal;
             document.getElementById('idKey').textContent = key;
-            document.getElementById('hasilBox').style.display = 'block';
+            /* TAMBAH KELAS TAMPIL UNTUK ANIMASI */
+            document.getElementById('hasilBox').classList.add('tampil');
             btn.style.display = 'none';
         }).catch(err => {
             alert(terjemahan[bahasaSaatIni].alertError + err.message);
