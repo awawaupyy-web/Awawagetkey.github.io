@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu Login Encryptor</title>
+    <title>Dapatkan Key — Awawacracked</title>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
     <style>
@@ -18,406 +18,287 @@
             padding: 20px;
         }
         .container {
-            background: #fff;
+            background: #ffffff;
             border-radius: 20px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.3);
             padding: 40px 30px;
-            max-width: 420px;
+            max-width: 440px;
             width: 100%;
             text-align: center;
-            position: relative;
+            animation: containerMasuk 0.7s ease;
         }
-        .header-wrap {
-            position: absolute;
-            top: 15px;
-            right: 20px;
-            display: flex;
-            gap: 12px;
-        }
-        .lang-btn, .setting-btn {
-            padding: 6px 10px;
-            border-radius: 7px;
-            border: 1px solid #bbb;
-            font-size: 13px;
-            background: #fff;
-            cursor: pointer;
-        }
-        .dropdown {
-            position: absolute;
-            right: 0;
-            top: 110%;
-            background: #fff;
-            border: 1px solid #bbb;
-            border-radius: 8px;
-            margin-top: 5px;
-            display: none;
-            z-index: 9999;
-            min-width: 130px;
-            overflow: hidden;
-            box-shadow: 0 6px 18px rgba(0,0,0,0.15);
-        }
-        .dropdown-option {
-            padding: 7px 11px;
-            cursor: pointer;
-            text-align: left;
-        }
-        .dropdown-option:hover {
-            background: #f0f0f0;
+        @keyframes containerMasuk {
+            0% {
+                opacity: 0;
+                transform: translateY(25px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
         }
         .logo {
-            font-size: 52px;
-            margin-bottom: 10px;
+            font-size: 56px;
+            margin-bottom: 8px;
+            animation: itemMasuk 0.5s ease 0.3s both;
         }
         h2 {
             color: #1a1a2e;
-            font-size: 25px;
-            margin-bottom: 8px;
+            font-size: 26px;
+            margin-bottom: 6px;
+            animation: itemMasuk 0.5s ease 0.4s both;
         }
         .subtitle {
-            color: #666;
+            color: #666666;
             font-size: 15px;
             margin-bottom: 30px;
+            line-height: 1.5;
+            animation: itemMasuk 0.5s ease 0.5s both;
+        }
+        .info-box {
+            background: #e8f5e9;
+            border-left: 4px solid #25d366;
+            padding: 16px 18px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            text-align: left;
+            animation: itemMasuk 0.5s ease 0.6s both;
+        }
+        .info-box p {
+            color: #2e7d32;
+            font-size: 14px;
+            margin: 8px 0;
         }
         .btn {
-            width: 100%;
-            padding: 16px;
+            background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
+            color: #ffffff;
             border: none;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
-            color: white;
-            font-size: 17px;
+            padding: 18px 32px;
+            font-size: 18px;
             font-weight: 600;
+            border-radius: 12px;
             cursor: pointer;
-            transition: transform 0.2s;
+            width: 100%;
+            transition: transform 0.2s, box-shadow 0.2s;
+            animation: itemMasuk 0.5s ease 0.7s both;
         }
         .btn:hover {
             transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
+        }
+        .btn:disabled {
+            background: #cccccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+        .hasil {
+            margin-top: 30px;
+            padding: 28px 24px;
+            background: #f0fff4;
+            border: 2px solid #25d366;
+            border-radius: 16px;
+            display: none;
+        }
+        .hasil.tampil {
+            display: block;
+            animation: popHasil 0.5s ease;
+        }
+        @keyframes popHasil {
+            0% {
+                transform: scale(0.94) translateY(16px);
+                opacity: 0;
+            }
+            55% {
+                transform: scale(1.02) translateY(-4px);
+            }
+            100% {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+        .key-label {
+            font-size: 15px;
+            color: #2e7d32;
+            margin-bottom: 12px;
+            font-weight: 500;
+        }
+        .key-value {
+            font-size: 22px;
+            font-weight: bold;
+            color: #1b5e20;
+            letter-spacing: 3px;
+            padding: 16px 12px;
+            background: #c8e6c9;
+            border-radius: 10px;
+            word-break: break-all;
+            margin-bottom: 18px;
+        }
+        .expire-info {
+            font-size: 14.5px;
+            color: #e65100;
+            background: #fff3e0;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 18px;
+            font-weight: 500;
+            line-height: 2;
+            text-align: left;
+        }
+        .copy-btn {
+            background: #1976d2;
+            color: #ffffff;
+            border: none;
+            padding: 11px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 15px;
+            font-weight: 500;
+            transition: background 0.2s;
+        }
+        .copy-btn:hover {
+            background: #1565c0;
         }
         .footer {
-            margin-top: 28px;
+            margin-top: 30px;
             font-size: 13px;
-            color: #888;
+            color: #888888;
+            padding-top: 20px;
+            border-top: 1px solid #eeeeee;
+            animation: itemMasuk 0.5s ease 0.8s both;
         }
-        .modal-overlay {
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.6);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            z-index: 99999;
-            padding: 20px;
+        .divider {
+            height: 1px;
+            background: linear-gradient(to right, transparent, #cccccc, transparent);
+            margin: 16px 0;
         }
-        .modal-box {
-            background: #fff;
-            border-radius: 16px;
-            padding: 30px 24px;
-            max-width: 380px;
-            width: 100%;
-            position: relative;
-        }
-        .close-top-btn {
-            position: absolute;
-            top: 12px;
-            right: 14px;
-            border: none;
-            background: #ddd;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            font-weight: bold;
-            cursor: pointer;
-        }
-        .modal-box h3 {
-            margin-bottom: 18px;
-            color: #1a1a2e;
-        }
-        .modal-box input {
-            width: 100%;
-            padding: 12px;
-            margin-bottom: 14px;
-            border: 1px solid #ddd;
-            border-radius: 10px;
-            font-size: 14px;
-        }
-        .modal-btn-group {
-            display: flex;
-            gap: 10px;
-        }
-        .modal-btn {
-            flex: 1;
-            padding: 12px;
-            border: none;
-            border-radius: 10px;
-            font-weight: 600;
-            cursor: pointer;
-        }
-        .btn-simpan {
-            background: #2563eb;
-            color: white;
-        }
-        .btn-tutup {
-            background: #ddd;
-            color: #222;
-        }
-        .custom-select-wrap {
-            position: relative;
-            margin-bottom:14px;
-        }
-        .custom-select-btn {
-            width:100%;
-            padding:12px;
-            border:1px solid #ddd;
-            border-radius:10px;
-            background:#fff;
-            text-align:left;
-            cursor:pointer;
-            font-size:14px;
-        }
-        .custom-select-dropdown {
-            position:absolute;
-            left:0;
-            top:105%;
-            width:100%;
-            background:#fff;
-            border:1px solid #ddd;
-            border-radius:10px;
-            display:none;
-            z-index:999;
-            box-shadow:0 6px 18px rgba(0,0,0,0.15);
-        }
-        .custom-select-option {
-            padding:12px;
-            cursor:pointer;
-        }
-        .custom-select-option:hover {
-            background:#f0f0f0;
+        @keyframes itemMasuk {
+            0% {
+                opacity: 0;
+                transform: translateY(12px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
     </style>
 </head>
 <body>
     <div class="container" id="utamaContainer">
-        <div class="header-wrap">
-            <div style="position:relative;">
-                <button class="lang-btn" id="langToggle">🌐 Bahasa</button>
-                <div class="dropdown" id="langMenu">
-                    <div class="dropdown-option" data-lang="id">🇮🇩 Indonesia</div>
-                    <div class="dropdown-option" data-lang="en">🇬🇧 English</div>
-                </div>
-            </div>
-            <div style="position:relative;">
-                <button class="setting-btn" id="settingToggle">⚙️</button>
+        <div class="logo">🔑</div>
+        <h2>Dapatkan Key Akses</h2>
+        <p class="subtitle">Buat dan kelola key akses dengan mudah</p>
+        
+        <div class="info-box" id="infoBox">
+            <p>⏰ <strong>Durasi:</strong> 3 Jam per key</p>
+            <p>📱 <strong>Batas Perangkat:</strong> 1 Perangkat / Key</p>
+            <p>🔒 <strong>Status:</strong> Key aman & terenkripsi</p>
+            <p>🔑 <strong>Format Key:</strong> AWAWA-XXXXXXXX</p>
+            <p>📤 <strong>Disimpan ke:</strong> Database Firebase Realtime</p>
+        </div>
+        
+        <button id="btnGetKey" class="btn" disabled>✅ Dapatkan Key Sekarang</button>
+        
+        <div id="hasilBox" class="hasil">
+            <div class="key-label">✅ Key Kamu Berhasil Dibuat:</div>
+            <div id="keyDisplay" class="key-value"></div>
+            <button class="copy-btn" id="btnSalin">📋 Salin Key ke Clipboard</button>
+            
+            <div class="divider"></div>
+            
+            <div class="expire-info">
+                ⏰ Durasi Berlaku: <strong>3 Jam</strong><br>
+                📱 Maksimal: <strong>1 Perangkat</strong> per key<br>
+                📅 Waktu Dibuat: <strong id="waktuBuat">—</strong><br>
+                🔑 ID Key: <strong id="idKey">—</strong><br>
+                ⚠️ Key berlaku sejak pertama kali digunakan
             </div>
         </div>
-
-        <div class="logo">🚀</div>
-        <h2 id="judul">Lanjutkan</h2>
-        <p class="subtitle" id="subjudul">Klik tombol di bawah untuk melanjutkan</p>
-
-        <button class="btn" onclick="bukaHalaman()">Buka</button>
-
+        
         <div class="footer">
-            © 2026 Semua Hak Dilindungi
-        </div>
-    </div>
-
-    <!-- MODAL LOGIN SETTING (HANYA KEY, TANPA USERNAME) -->
-    <div class="modal-overlay" id="modalLogin">
-        <div class="modal-box">
-            <h3 id="loginJudul">Masuk Pengaturan</h3>
-            <input type="password" id="keyInput" placeholder="Masukkan Key">
-            <div class="modal-btn-group">
-                <button class="modal-btn btn-simpan" onclick="cekKey()">Masuk</button>
-                <button class="modal-btn btn-tutup" onclick="tutupModalLogin()">Tutup</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- MODAL PENGATURAN -->
-    <div class="modal-overlay" id="modalPengaturan">
-        <div class="modal-box">
-            <button class="close-top-btn" onclick="tutupModalPengaturan()">✕</button>
-            <h3 id="pengaturanJudul">Menu Pengaturan</h3>
-
-            <p style="margin-bottom:10px; font-weight:500;" id="labelSudut">Pilih Bentuk Sudut:</p>
-            <div class="custom-select-wrap">
-                <button class="custom-select-btn" id="sudutBtn">⬜ Sudut Standar</button>
-                <div class="custom-select-dropdown" id="sudutDropdown">
-                    <div class="custom-select-option" data-value="24px">🔵 Sudut Bulat</div>
-                    <div class="custom-select-option" data-value="0px">🔺 Sudut Lancip</div>
-                    <div class="custom-select-option" data-value="20px">⬜ Sudut Standar</div>
-                </div>
-            </div>
-
-            <p style="margin-bottom:10px; font-weight:500;" id="labelLink">Link Dapatkan Key:</p>
-            <input type="text" id="linkDapatkanKey" value="https://awawaupyy-web.github.io/Awawagetkey.github.io/">
-            <button class="btn" onclick="bukaDapatkanKey()" style="margin-top:10px;">🔓 Open</button>
-
-            <p style="margin-bottom:10px; font-weight:500;" id="labelGantiKey">Ganti Key Login Pengaturan:</p>
-            <input type="text" id="keyAdminBaru" placeholder="Masukkan Key Admin Baru">
-
-            <div class="modal-btn-group" style="margin-top:16px;">
-                <button class="modal-btn btn-simpan" onclick="simpanPengaturan()">💾 Save</button>
-            </div>
+            © 2026 Awawacracked — Semua Hak Dilindungi
         </div>
     </div>
 
     <script>
-        // === KONFIGURASI FIREBASE ===
-        const firebaseConfig = {
-            databaseURL: "https://awawagetkey-default-rtdb.asia-southeast1.firebasedatabase.app/"
-        };
-        firebase.initializeApp(firebaseConfig);
-        const database = firebase.database();
-        const refPengaturan = database.ref("pengaturan_umum");
+    const firebaseConfig = {
+        apiKey: "AIzaSyDJ7vrrXLGMZpUv6Gjo6mkeYz0u0X9bNZc",
+        databaseURL: "https://awawagetkey-default-rtdb.asia-southeast1.firebasedatabase.app/",
+    };
+    firebase.initializeApp(firebaseConfig);
 
-        const terjemahan = {
-            id: {
-                judul: "Lanjutkan",
-                subjudul: "Klik tombol di bawah untuk melanjutkan",
-                loginJudul: "Masuk Pengaturan",
-                pengaturanJudul: "Menu Pengaturan",
-                labelSudut: "Pilih Bentuk Sudut:",
-                labelLink: "Link Dapatkan Key:",
-                labelGantiKey: "Ganti Key Login Pengaturan:"
+    const database = firebase.database();
+    const refPengaturan = database.ref("pengaturan_umum");
+    refPengaturan.on("value", function(snapshot) {
+        const data = snapshot.val();
+        if(data !== null) {
+            if(data.bentukSudut) {
+                document.getElementById("utamaContainer").style.borderRadius = data.bentukSudut;
+            }
+            if(data.jenisFont) {
+                document.body.style.fontFamily = data.jenisFont;
+                document.getElementById("utamaContainer").style.fontFamily = data.jenisFont;
+            }
+        }
+    });
+
+    const DURATION_VALUE = 3;
+    const DURATION_UNIT = "hours";
+    const MAX_DEVICES = 1;
+    
+    const tombolGetKey = document.getElementById('btnGetKey');
+    if(localStorage.getItem("pernahKlikBuka") === "true"){
+        tombolGetKey.disabled = false;
+    }
+
+    document.getElementById('btnGetKey').addEventListener('click', function() {
+        const btn = document.getElementById('btnGetKey');
+        btn.disabled = true;
+        btn.textContent = "⏳ Memproses...";
+
+        const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
+        const waktuSekarang = firebase.database.ServerValue.TIMESTAMP;
+        const waktuLocal = new Date().toLocaleString('id-ID', {
+            dateStyle: 'full',
+            timeStyle: 'short'
+        });
+
+        firebase.database().ref("keys/" + key).set({
+            activated: false,
+            createdAt: waktuSekarang,
+            startedAt: 0,
+            expiresAt: 0,
+            deviceLimit: MAX_DEVICES,
+            devices: {},
+            duration: {
+                unit: DURATION_UNIT,
+                value: DURATION_VALUE
             },
-            en: {
-                judul: "Continue",
-                subjudul: "Click the button below to continue",
-                loginJudul: "Enter Settings",
-                pengaturanJudul: "Settings Menu",
-                labelSudut: "Select Corner Shape:",
-                labelLink: "Get Key Link:",
-                labelGantiKey: "Change Settings Login Key:"
-            }
-        };
-        let bahasaSaatIni = "id";
-        let nilaiSudutSaatIni = "20px";
-        let keyLoginSaatIni = "admin120";
-        const utamaContainer = document.getElementById("utamaContainer");
-
-        // === MENDENGARKAN PERUBAHAN SECARA REAL-TIME DARI FIREBASE ===
-        refPengaturan.on("value", function(snapshot) {
-            const data = snapshot.val();
-            if(data !== null) {
-                nilaiSudutSaatIni = data.bentukSudut;
-                utamaContainer.style.borderRadius = nilaiSudutSaatIni;
-                
-                if(data.keyAdmin){
-                    keyLoginSaatIni = data.keyAdmin;
-                }
-
-                const tombolSudut = document.getElementById("sudutBtn");
-                const semuaOpsi = document.querySelectorAll(".custom-select-option");
-                semuaOpsi.forEach(el => {
-                    if(el.getAttribute("data-value") === nilaiSudutSaatIni) {
-                        tombolSudut.innerText = el.innerText;
-                    }
-                });
-            }
+            notes: "",
+            status: "active"
+        }).then(() => {
+            document.getElementById('keyDisplay').textContent = key;
+            document.getElementById('waktuBuat').textContent = waktuLocal;
+            document.getElementById('idKey').textContent = key;
+            document.getElementById('hasilBox').classList.add('tampil');
+            btn.style.display = 'none';
+            localStorage.removeItem("pernahKlikBuka");
+        }).catch(err => {
+            alert("❌ Error: " + err.message);
+            btn.textContent = "✅ Dapatkan Key Sekarang";
+            btn.disabled = false;
         });
-
-        // MENU BAHASA
-        const langToggle = document.getElementById("langToggle");
-        const langMenu = document.getElementById("langMenu");
-        langToggle.addEventListener("click", function(){
-            if(langMenu.style.display === "block"){
-                langMenu.style.display = "none";
-            }else{
-                langMenu.style.display = "block";
-            }
+    });
+    
+    document.getElementById('btnSalin').addEventListener('click', function() {
+        const keyText = document.getElementById('keyDisplay').textContent;
+        navigator.clipboard.writeText(keyText).then(() => {
+            alert("✅ Key berhasil disalin!\n\n🔑 Key: " + keyText + "\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.");
+        }).catch(() => {
+            alert("Gagal menyalin, silakan salin manual: " + keyText);
         });
-        document.querySelectorAll(".dropdown-option").forEach(el => {
-            el.addEventListener("click", function(){
-                bahasaSaatIni = this.getAttribute("data-lang");
-                const t = terjemahan[bahasaSaatIni];
-                document.getElementById("judul").innerText = t.judul;
-                document.getElementById("subjudul").innerText = t.subjudul;
-                document.getElementById("loginJudul").innerText = t.loginJudul;
-                document.getElementById("pengaturanJudul").innerText = t.pengaturanJudul;
-                document.getElementById("labelSudut").innerText = t.labelSudut;
-                document.getElementById("labelLink").innerText = t.labelLink;
-                document.getElementById("labelGantiKey").innerText = t.labelGantiKey;
-                langMenu.style.display = "none";
-            });
-        });
-
-        // TOMBOL PENGATURAN
-        document.getElementById("settingToggle").addEventListener("click", function(){
-            document.getElementById("modalLogin").style.display = "flex";
-        });
-        function tutupModalLogin(){
-            document.getElementById("modalLogin").style.display = "none";
-        }
-        function tutupModalPengaturan(){
-            document.getElementById("modalPengaturan").style.display = "none";
-        }
-
-        // CEK KEY (TANPA USERNAME)
-        function cekKey(){
-            const key = document.getElementById("keyInput").value;
-            if(key === keyLoginSaatIni){
-                tutupModalLogin();
-                document.getElementById("modalPengaturan").style.display = "flex";
-            }else{
-                alert("Key salah!");
-            }
-        }
-        
-        // CUSTOM FLOATING SELECT BENTUK SUDUT
-        const sudutBtn = document.getElementById("sudutBtn");
-        const sudutDropdown = document.getElementById("sudutDropdown");
-        sudutBtn.addEventListener("click", function(){
-            if(sudutDropdown.style.display === "block"){
-                sudutDropdown.style.display = "none";
-            }else{
-                sudutDropdown.style.display = "block";
-            }
-        });
-        document.querySelectorAll(".custom-select-option").forEach(el => {
-            el.addEventListener("click", function(){
-                nilaiSudutSaatIni = this.getAttribute("data-value");
-                const teksSudut = this.innerText;
-                sudutBtn.innerText = teksSudut;
-                sudutDropdown.style.display = "none";
-            });
-        });
-
-        // === SIMPAN KE FIREBASE ===
-        function simpanPengaturan(){
-            const keyAdminBaru = document.getElementById("keyAdminBaru").value;
-            refPengaturan.set({
-                bentukSudut: nilaiSudutSaatIni,
-                keyAdmin: keyAdminBaru || keyLoginSaatIni
-            });
-            tutupModalPengaturan();
-        }
-
-        // BUKA DAPATKAN KEY
-        function bukaDapatkanKey(){
-            const link = document.getElementById("linkDapatkanKey").value;
-            window.open(link, "_blank");
-        }
-
-        // LINK UTAMA
-        function ambilLink() {
-            var bagian1 = "https://move2link";
-            var bagian2 = ".co/GetKeyHostHtlV2";
-            return bagian1 + bagian2;
-        }
-        function bukaHalaman() {
-            localStorage.setItem("pernahKlikBuka", "true");
-            var linkTujuan = ambilLink();
-            window.open(linkTujuan, "_blank");
-        }
-
-        // PENCEGAHAN KLIK KANAN
-        document.addEventListener('contextmenu', event => event.preventDefault());
-        document.onkeydown = function(e) {
-            if(e.keyCode == 123) {
-                return false;
-            }
-        };
+    });
     </script>
 </body>
 </html>
