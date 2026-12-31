@@ -28,33 +28,12 @@
             animation: containerMasuk 0.7s ease;
         }
         @keyframes containerMasuk {
-            0% {
-                opacity: 0;
-                transform: translateY(25px) scale(0.96);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+            0% { opacity: 0; transform: translateY(25px) scale(0.96); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
         }
-        .logo {
-            font-size: 56px;
-            margin-bottom: 8px;
-            animation: itemMasuk 0.5s ease 0.3s both;
-        }
-        h2 {
-            color: #1a1a2e;
-            font-size: 26px;
-            margin-bottom: 6px;
-            animation: itemMasuk 0.5s ease 0.4s both;
-        }
-        .subtitle {
-            color: #666666;
-            font-size: 15px;
-            margin-bottom: 30px;
-            line-height: 1.5;
-            animation: itemMasuk 0.5s ease 0.5s both;
-        }
+        .logo { font-size: 56px; margin-bottom: 8px; }
+        h2 { color: #1a1a2e; font-size: 26px; margin-bottom: 6px; }
+        .subtitle { color: #666666; font-size: 15px; margin-bottom: 30px; line-height: 1.5; }
         .info-box {
             background: #e8f5e9;
             border-left: 4px solid #25d366;
@@ -62,13 +41,8 @@
             border-radius: 12px;
             margin-bottom: 24px;
             text-align: left;
-            animation: itemMasuk 0.5s ease 0.6s both;
         }
-        .info-box p {
-            color: #2e7d32;
-            font-size: 14px;
-            margin: 8px 0;
-        }
+        .info-box p { color: #2e7d32; font-size: 14px; margin: 8px 0; }
         .alert-box {
             background: #fff3e0;
             border-left: 4px solid #f57c00;
@@ -76,13 +50,8 @@
             border-radius: 12px;
             margin-bottom: 24px;
             text-align: left;
-            animation: itemMasuk 0.5s ease 0.6s both;
         }
-        .alert-box p {
-            color: #e65100;
-            font-size: 15px;
-            margin: 8px 0;
-        }
+        .alert-box p { color: #e65100; font-size: 15px; margin: 8px 0; }
         .btn {
             background: linear-gradient(135deg, #25d366 0%, #128c7e 100%);
             color: #ffffff;
@@ -93,19 +62,8 @@
             border-radius: 12px;
             cursor: pointer;
             width: 100%;
-            transition: transform 0.2s, box-shadow 0.2s;
-            animation: itemMasuk 0.5s ease 0.7s both;
         }
-        .btn:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.4);
-        }
-        .btn:disabled {
-            background: #cccccc;
-            cursor: not-allowed;
-            transform: none;
-            box-shadow: none;
-        }
+        .btn:disabled { background: #cccccc; cursor: not-allowed; }
         .hasil {
             margin-top: 30px;
             padding: 28px 24px;
@@ -114,29 +72,8 @@
             border-radius: 16px;
             display: none;
         }
-        .hasil.tampil {
-            display: block;
-            animation: popHasil 0.5s ease;
-        }
-        @keyframes popHasil {
-            0% {
-                transform: scale(0.94) translateY(16px);
-                opacity: 0;
-            }
-            55% {
-                transform: scale(1.02) translateY(-4px);
-            }
-            100% {
-                transform: scale(1) translateY(0);
-                opacity: 1;
-            }
-        }
-        .key-label {
-            font-size: 15px;
-            color: #2e7d32;
-            margin-bottom: 12px;
-            font-weight: 500;
-        }
+        .hasil.tampil { display: block; }
+        .key-label { font-size: 15px; color: #2e7d32; margin-bottom: 12px; font-weight: 500; }
         .key-value {
             font-size: 22px;
             font-weight: bold;
@@ -168,10 +105,6 @@
             cursor: pointer;
             font-size: 15px;
             font-weight: 500;
-            transition: background 0.2s;
-        }
-        .copy-btn:hover {
-            background: #1565c0;
         }
         .footer {
             margin-top: 30px;
@@ -179,22 +112,11 @@
             color: #888888;
             padding-top: 20px;
             border-top: 1px solid #eeeeee;
-            animation: itemMasuk 0.5s ease 0.8s both;
         }
         .divider {
             height: 1px;
             background: linear-gradient(to right, transparent, #cccccc, transparent);
             margin: 16px 0;
-        }
-        @keyframes itemMasuk {
-            0% {
-                opacity: 0;
-                transform: translateY(12px);
-            }
-            100% {
-                opacity: 1;
-                transform: translateY(0);
-            }
         }
     </style>
 </head>
@@ -223,9 +145,7 @@
             <div class="key-label" id="teksKeyBerhasil">✅ Key Kamu Berhasil Dibuat:</div>
             <div id="keyDisplay" class="key-value"></div>
             <button class="copy-btn" id="btnSalin">📋 Salin Key ke Clipboard</button>
-            
             <div class="divider"></div>
-            
             <div class="expire-info">
                 <span id="teksDurasiHasil">⏰ Durasi Berlaku: <strong>3 Jam</strong></span><br>
                 <span id="teksMaksPerangkat">📱 Maksimal: <strong>1 Perangkat</strong> per key</span><br>
@@ -235,9 +155,7 @@
             </div>
         </div>
         
-        <div class="footer" id="teksFooter">
-            © 2026 Awawacracked — Semua Hak Dilindungi
-        </div>
+        <div class="footer" id="teksFooter">© 2026 Awawacracked — Semua Hak Dilindungi</div>
     </div>
 
     <script>
@@ -251,10 +169,8 @@
     const refPengaturan = database.ref("pengaturan_umum");
     refPengaturan.on("value", function(snapshot) {
         const data = snapshot.val();
-        if(data !== null) {
-            if(data.bentukSudut) {
-                document.getElementById("utamaContainer").style.borderRadius = data.bentukSudut;
-            }
+        if (data && data.bentukSudut) {
+            document.getElementById("utamaContainer").style.borderRadius = data.bentukSudut;
         }
     });
 
@@ -301,8 +217,8 @@
         }
     };
 
-    let bahasaSaatIni = localStorage.getItem("bahasaDipilih") || "id";
-    function terapkanBahasa(){
+    const bahasaSaatIni = localStorage.getItem("bahasaDipilih") || "id";
+    function terapkanBahasa() {
         const t = terjemahan[bahasaSaatIni];
         document.getElementById("judulHalaman").innerText = t.judulHalaman;
         document.getElementById("subjudulHalaman").innerText = t.subjudulHalaman;
@@ -328,18 +244,17 @@
     const DURATION_VALUE = 3;
     const DURATION_UNIT = "hours";
     const MAX_DEVICES = 1;
-    
+
     let deviceId = localStorage.getItem("uniqueDeviceId");
     if (!deviceId) {
         deviceId = "DEVICE-" + Math.random().toString(36).substring(2, 15).toUpperCase();
         localStorage.setItem("uniqueDeviceId", deviceId);
     }
-    
-    const tombolGetKey = document.getElementById('btnGetKey');
-    const kotakInfoNormal = document.getElementById('kotakInfoNormal');
-    const kotakPeringatan = document.getElementById('kotakPeringatan');
 
-    // ✅ Deteksi akses resmi via tombol "Open" di menu login (?bypass=1 / ?from=login)
+    const tombolGetKey = document.getElementById("btnGetKey");
+    const kotakInfoNormal = document.getElementById("kotakInfoNormal");
+    const kotakPeringatan = document.getElementById("kotakPeringatan");
+
     const params = new URLSearchParams(window.location.search);
     const isBypassFromLogin = params.get("bypass") === "1" || params.get("from") === "login";
     let hasClickBuka = false;
@@ -347,17 +262,10 @@
 
     function perbaruiStatusAkses() {
         const diizinkan = isBypassFromLogin || hasClickBuka || hasBypassFirebase;
-        if (diizinkan) {
-            tombolGetKey.disabled = false;
-            kotakInfoNormal.style.display = "block";
-            kotakPeringatan.style.display = "none";
-        } else {
-            tombolGetKey.disabled = true;
-            kotakInfoNormal.style.display = "none";
-            kotakPeringatan.style.display = "block";
-        }
+        tombolGetKey.disabled = !diizinkan;
+        kotakInfoNormal.style.display = diizinkan ? "block" : "none";
+        kotakPeringatan.style.display = diizinkan ? "none" : "block";
     }
-
     perbaruiStatusAkses();
 
     database.ref("device_click_buka/" + deviceId).on("value", function(snapshot) {
@@ -370,16 +278,16 @@
         perbaruiStatusAkses();
     });
 
-    document.getElementById('btnGetKey').addEventListener('click', function() {
-        const btn = document.getElementById('btnGetKey');
+    document.getElementById("btnGetKey").addEventListener("click", function() {
+        const btn = document.getElementById("btnGetKey");
         btn.disabled = true;
         btn.textContent = "⏳ Memproses...";
 
-        const key = "AWAWA-" + Math.random().toString(36).substring(2,10).toUpperCase();
+        const key = "AWAWA-" + Math.random().toString(36).substring(2, 10).toUpperCase();
         const waktuSekarang = firebase.database.ServerValue.TIMESTAMP;
-        const waktuLocal = new Date().toLocaleString('id-ID', {
-            dateStyle: 'full',
-            timeStyle: 'short'
+        const waktuLocal = new Date().toLocaleString("id-ID", {
+            dateStyle: "full",
+            timeStyle: "short"
         });
 
         firebase.database().ref("keys/" + key).set({
@@ -389,43 +297,32 @@
             expiresAt: 0,
             deviceLimit: MAX_DEVICES,
             devices: {},
-            duration: {
-                unit: DURATION_UNIT,
-                value: DURATION_VALUE
-            },
+            duration: { unit: DURATION_UNIT, value: DURATION_VALUE },
             notes: "",
             status: "active"
         }).then(() => {
-            document.getElementById('keyDisplay').textContent = key;
-            document.getElementById('waktuBuat').textContent = waktuLocal;
-            document.getElementById('idKey').textContent = key;
-            document.getElementById('hasilBox').classList.add('tampil');
-            btn.style.display = 'none';
-            
+            document.getElementById("keyDisplay").textContent = key;
+            document.getElementById("waktuBuat").textContent = waktuLocal;
+            document.getElementById("idKey").textContent = key;
+            document.getElementById("hasilBox").classList.add("tampil");
+            btn.style.display = "none";
             database.ref("device_click_buka/" + deviceId).remove();
             database.ref("device_click_getkey/" + deviceId).remove();
-            
         }).catch(err => {
             alert("❌ Error: " + err.message);
             btn.textContent = terjemahan[bahasaSaatIni].btnGetKey;
             btn.disabled = false;
         });
     });
-    
-    document.getElementById('btnSalin').addEventListener('click', function() {
-        const keyText = document.getElementById('keyDisplay').textContent;
+
+    document.getElementById("btnSalin").addEventListener("click", function() {
+        const keyText = document.getElementById("keyDisplay").textContent;
         navigator.clipboard.writeText(keyText).then(() => {
-            if(bahasaSaatIni === "id"){
-                alert("✅ Key berhasil disalin!\n\n🔑 Key: " + keyText + "\n⏰ Durasi: 3 Jam\n📱 Maksimal 1 Perangkat\n\nGunakan segera, key akan aktif saat pertama kali dipakai.");
-            }else{
-                alert("✅ Key copied successfully!\n\n🔑 Key: " + keyText + "\n⏰ Duration: 3 Hours\n📱 Maximum 1 Device\n\nUse immediately, the key will become active on its first use.");
-            }
+            alert(bahasaSaatIni === "id"
+                ? "✅ Key berhasil disalin!\n\n🔑 Key: " + keyText
+                : "✅ Key copied successfully!\n\n🔑 Key: " + keyText);
         }).catch(() => {
-            if(bahasaSaatIni === "id"){
-                alert("Gagal menyalin, silakan salin manual: " + keyText);
-            }else{
-                alert("Copy failed, please copy manually: " + keyText);
-            }
+            alert("Salin manual: " + keyText);
         });
     });
     </script>
