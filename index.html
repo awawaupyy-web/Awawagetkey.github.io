@@ -247,10 +247,23 @@
     const DURATION_UNIT = "hours";
     const MAX_DEVICES = 1;
     
-    const tombolGetKey = document.getElementById('btnGetKey');
-    if(localStorage.getItem("pernahKlikBuka") === "true"){
-        tombolGetKey.disabled = false;
+    // BUAT ID PERANGKAT UNIK (SAMA DENGAN YANG ADA DI MENU LOGIN)
+    let deviceId = localStorage.getItem("uniqueDeviceId");
+    if (!deviceId) {
+        deviceId = "DEVICE-" + Math.random().toString(36).substring(2, 15).toUpperCase();
+        localStorage.setItem("uniqueDeviceId", deviceId);
     }
+    
+    const tombolGetKey = document.getElementById('btnGetKey');
+    
+    // BACA LANGSUNG DARI FIREBASE
+    database.ref("device_click_buka/" + deviceId).on("value", function(snapshot) {
+        if(snapshot.exists()){
+            tombolGetKey.disabled = false;
+        }else{
+            tombolGetKey.disabled = true;
+        }
+    });
 
     document.getElementById('btnGetKey').addEventListener('click', function() {
         const btn = document.getElementById('btnGetKey');
@@ -283,7 +296,10 @@
             document.getElementById('idKey').textContent = key;
             document.getElementById('hasilBox').classList.add('tampil');
             btn.style.display = 'none';
-            localStorage.removeItem("pernahKlikBuka");
+            
+            // HAPUS CATATAN "SUDAH KLIK BUKA" DI FIREBASE, JADI HARUS KLIK BUKA LAGI UNTUK DAPAT KEY BARU
+            database.ref("device_click_buka/" + deviceId).remove();
+            
         }).catch(err => {
             alert("❌ Error: " + err.message);
             btn.textContent = "✅ Dapatkan Key Sekarang";
