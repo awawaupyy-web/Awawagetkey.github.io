@@ -251,6 +251,13 @@
         localStorage.setItem("uniqueDeviceId", deviceId);
     }
 
+    const params = new URLSearchParams(window.location.search);
+    const paramDeviceId = params.get("deviceId");
+    if (paramDeviceId && /^DEVICE-[A-Z0-9-]+$/i.test(paramDeviceId)) {
+        deviceId = paramDeviceId.toUpperCase();
+        localStorage.setItem("uniqueDeviceId", deviceId);
+    }
+
     const tombolGetKey = document.getElementById("btnGetKey");
     const kotakInfoNormal = document.getElementById("kotakInfoNormal");
     const kotakPeringatan = document.getElementById("kotakPeringatan");
@@ -260,20 +267,24 @@
             const raw = sessionStorage.getItem("awawa_from_login") || localStorage.getItem("awawa_from_login");
             if (!raw) return false;
             const parsed = JSON.parse(raw);
-            const valid = Boolean(parsed && parsed.ok && (!parsed.exp || Date.now() <= parsed.exp));
-            sessionStorage.removeItem("awawa_from_login");
-            localStorage.removeItem("awawa_from_login");
-            return valid;
+            return Boolean(parsed && parsed.ok && (!parsed.exp || Date.now() <= parsed.exp));
         } catch (e) {
             return false;
         }
     }
 
-    const params = new URLSearchParams(window.location.search);
+    function bersihkanFlagLoginLokal() {
+        try {
+            sessionStorage.removeItem("awawa_from_login");
+            localStorage.removeItem("awawa_from_login");
+        } catch (_) {}
+    }
+
+    const hasFlagLogin = cekFlagLoginLokal();
     const isBypassFromLogin =
         params.get("bypass") === "1" ||
         params.get("from") === "login" ||
-        cekFlagLoginLokal() ||
+        hasFlagLogin ||
         (document.referrer && /login/i.test(document.referrer));
 
     let hasClickBuka = false;
@@ -325,6 +336,7 @@
             document.getElementById("idKey").textContent = key;
             document.getElementById("hasilBox").classList.add("tampil");
             btn.style.display = "none";
+            bersihkanFlagLoginLokal();
             database.ref("device_click_buka/" + deviceId).remove();
             database.ref("device_click_getkey/" + deviceId).remove();
         }).catch(err => {
