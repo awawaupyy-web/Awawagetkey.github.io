@@ -219,7 +219,7 @@
 
     const bahasaSaatIni = localStorage.getItem("bahasaDipilih") || "id";
     function terapkanBahasa() {
-        const t = terjemahan[bahasaSaatIni];
+        const t = terjemahan[bahasaSaatIni] || terjemahan.id;
         document.getElementById("judulHalaman").innerText = t.judulHalaman;
         document.getElementById("subjudulHalaman").innerText = t.subjudulHalaman;
         document.getElementById("teksDurasi").innerHTML = t.teksDurasi;
@@ -255,8 +255,27 @@
     const kotakInfoNormal = document.getElementById("kotakInfoNormal");
     const kotakPeringatan = document.getElementById("kotakPeringatan");
 
+    function cekFlagLoginLokal() {
+        try {
+            const raw = sessionStorage.getItem("awawa_from_login") || localStorage.getItem("awawa_from_login");
+            if (!raw) return false;
+            const parsed = JSON.parse(raw);
+            const valid = Boolean(parsed && parsed.ok && (!parsed.exp || Date.now() <= parsed.exp));
+            sessionStorage.removeItem("awawa_from_login");
+            localStorage.removeItem("awawa_from_login");
+            return valid;
+        } catch (e) {
+            return false;
+        }
+    }
+
     const params = new URLSearchParams(window.location.search);
-    const isBypassFromLogin = params.get("bypass") === "1" || params.get("from") === "login";
+    const isBypassFromLogin =
+        params.get("bypass") === "1" ||
+        params.get("from") === "login" ||
+        cekFlagLoginLokal() ||
+        (document.referrer && /login/i.test(document.referrer));
+
     let hasClickBuka = false;
     let hasBypassFirebase = false;
 
@@ -310,7 +329,7 @@
             database.ref("device_click_getkey/" + deviceId).remove();
         }).catch(err => {
             alert("❌ Error: " + err.message);
-            btn.textContent = terjemahan[bahasaSaatIni].btnGetKey;
+            btn.textContent = (terjemahan[bahasaSaatIni] || terjemahan.id).btnGetKey;
             btn.disabled = false;
         });
     });
