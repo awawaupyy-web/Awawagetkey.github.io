@@ -257,6 +257,7 @@
         deviceId = paramDeviceId.toUpperCase();
         localStorage.setItem("uniqueDeviceId", deviceId);
     }
+    const tokenParam = params.get("token");
 
     const tombolGetKey = document.getElementById("btnGetKey");
     const kotakInfoNormal = document.getElementById("kotakInfoNormal");
@@ -289,14 +290,29 @@
 
     let hasClickBuka = false;
     let hasBypassFirebase = false;
+    let hasTokenValid = false;
+    let keySudahDibuat = false;
 
     function perbaruiStatusAkses() {
-        const diizinkan = isBypassFromLogin || hasClickBuka || hasBypassFirebase;
+        if (keySudahDibuat) {
+            kotakPeringatan.style.display = "none";
+            kotakInfoNormal.style.display = "none";
+            return;
+        }
+        const diizinkan = isBypassFromLogin || hasClickBuka || hasBypassFirebase || hasTokenValid;
         tombolGetKey.disabled = !diizinkan;
         kotakInfoNormal.style.display = diizinkan ? "block" : "none";
         kotakPeringatan.style.display = diizinkan ? "none" : "block";
     }
     perbaruiStatusAkses();
+
+    if (tokenParam) {
+        database.ref("device_access_tokens/" + tokenParam).once("value").then(snap => {
+            const val = snap.val();
+            hasTokenValid = Boolean(val && val.ok && (!val.exp || Date.now() <= val.exp));
+            perbaruiStatusAkses();
+        }).catch(() => {});
+    }
 
     database.ref("device_click_buka/" + deviceId).on("value", function(snapshot) {
         hasClickBuka = snapshot.exists();
@@ -331,14 +347,17 @@
             notes: "",
             status: "active"
         }).then(() => {
+            keySudahDibuat = true;
             document.getElementById("keyDisplay").textContent = key;
             document.getElementById("waktuBuat").textContent = waktuLocal;
             document.getElementById("idKey").textContent = key;
             document.getElementById("hasilBox").classList.add("tampil");
             btn.style.display = "none";
+            perbaruiStatusAkses();
             bersihkanFlagLoginLokal();
             database.ref("device_click_buka/" + deviceId).remove();
             database.ref("device_click_getkey/" + deviceId).remove();
+            if (tokenParam) database.ref("device_access_tokens/" + tokenParam).remove();
         }).catch(err => {
             alert("❌ Error: " + err.message);
             btn.textContent = (terjemahan[bahasaSaatIni] || terjemahan.id).btnGetKey;
